@@ -1,2 +1,3 @@
 env
-images
+libreria/__pycache__
+libreria/validadores/__pycache__
