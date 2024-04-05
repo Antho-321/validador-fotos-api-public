@@ -1,0 +1,26 @@
+from flask import Flask, jsonify, request, render_template, redirect
+
+#Librería
+from libreria.validador_imagen import FUN_VALIDAR_IMAGEN
+
+app = Flask(__name__)
+
+# app.config['SERVER_NAME'] = 'http://127.0.0.1:4000'
+
+@app.route('/validar-imagen', methods=['POST'])
+def validarImagen():
+
+    archivo = request.files['imagen']
+    res = FUN_VALIDAR_IMAGEN(archivo)
+    
+    return jsonify(res)
+
+@app.route('/home',methods=['GET'])
+def getHome():
+    return render_template('index.html')
+
+
+def goHome():
+    return redirect('/home')
+if __name__ == '__main__':
+    app.run(debug=True, port=4000)
