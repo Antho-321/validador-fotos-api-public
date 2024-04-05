@@ -10,8 +10,8 @@ C_intAltoMaximo = 425
 C_intPesoMaximo  = 4000000
 
 # Formatos y extensiones admitidos
-arrFormatosImagenAdmitidos = ['JPEG', 'JPG'] 
-arrExtensinoesImagenAdmitidas = ['.jpeg', '.jpg'] 
+garrFormatosImagenAdmitidos = ['JPEG', 'JPG'] 
+garrExtensinoesImagenAdmitidas = ['.jpeg', '.jpg'] 
 
 def FUN_VALIDAR_METADATOS(pImagen: dict, pArchivo: str):
     """
@@ -22,15 +22,15 @@ def FUN_VALIDAR_METADATOS(pImagen: dict, pArchivo: str):
     """
     
     try:
-        lMetadatos = FUN_OBTENER_METADATOS(pImagen, pArchivo)
-        lObservaciones = {}
-        FUN_VALIDAR_METADATOS_INDIVIDUAL(lObservaciones, lMetadatos)
+        ldicMetadatos = FUN_OBTENER_METADATOS(pImagen, pArchivo)
+        ldicObservaciones = {}
+        FUN_VALIDAR_METADATOS_INDIVIDUAL(ldicObservaciones, ldicMetadatos)
         
-        if len(lObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
-            lMetadatos['valido'] = False
-            lMetadatos['observaciones'] = lObservaciones
+        if len(ldicObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
+            ldicMetadatos['valido'] = False
+            ldicMetadatos['observaciones'] = ldicObservaciones
 
-        return lMetadatos
+        return ldicMetadatos
 
     except:
         return {
@@ -69,30 +69,30 @@ def FUN_OBTENER_METADATOS(pImagen: Image, pArchivo:FileStorage):
             'error': "Error al OBTENER los metadatos de la imagen"
         }
 
-def FUN_VALIDAR_METADATOS_INDIVIDUAL(pObservaciones:dict, pMetadatos:dict):
-    lNombre = pMetadatos['nombre']
-    lExtension = pMetadatos['extension']
-    lFormato = pMetadatos['formato']
-    lAncho = pMetadatos['ancho']
-    lAlto = pMetadatos['alto']
-    lPeso = pMetadatos['peso']
+def FUN_VALIDAR_METADATOS_INDIVIDUAL(pdicObservaciones:dict, pdicMetadatos:dict):
+    lstrNombre = pdicMetadatos['nombre']
+    lstrExtension = pdicMetadatos['extension']
+    lstrFormato = pdicMetadatos['formato']
+    lintAncho = pdicMetadatos['ancho']
+    lintAlto = pdicMetadatos['alto']
+    lintPeso = pdicMetadatos['peso']
 
-    if len(lNombre) != 10 and not lNombre.isdigit():
-        pObservaciones['errorNombre'] = "El nombre debe ser de 10 digitos"
+    if len(lstrNombre) != 10 and not lstrNombre.isdigit():
+        pdicObservaciones['errorNombre'] = "El nombre debe ser de 10 digitos"
         
-    if lExtension not in arrExtensinoesImagenAdmitidas:
-        pObservaciones['errorExtension'] = "La extension no es admitida"
+    if lstrExtension not in garrExtensinoesImagenAdmitidas:
+        pdicObservaciones['errorExtension'] = "La extension no es admitida"
 
-    if lFormato not in arrFormatosImagenAdmitidos:
-        pObservaciones['errorFormato'] = "El formato no es admitido"
+    if lstrFormato not in garrFormatosImagenAdmitidos:
+        pdicObservaciones['errorFormato'] = "El formato no es admitido"
 
-    if lAncho != C_intAnchoMaixmo:
-        pObservaciones['errorAncho'] = "El ancho no es admitido"
+    if lintAncho != C_intAnchoMaixmo:
+        pdicObservaciones['errorAncho'] = "El ancho no es admitido"
 
-    if lAlto != C_intAltoMaximo:
-        pObservaciones['errorAlto'] = "El alto no es admitido"
+    if lintAlto != C_intAltoMaximo:
+        pdicObservaciones['errorAlto'] = "El alto no es admitido"
 
-    if lPeso > C_intPesoMaximo:
-        pObservaciones['errorPeso'] = "El peso no es admitido"
+    if lintPeso > C_intPesoMaximo:
+        pdicObservaciones['errorPeso'] = "El peso no es admitido"
 
     
