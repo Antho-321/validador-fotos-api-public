@@ -41,7 +41,7 @@ def FUN_OBTENER_METADATOS(pImagen: Image, pArchivo:FileStorage):
     """
     Obtiene los metadátos de una imagen
 
-    # :parametros archivo: FileStorage de Flask, obtenido de un formulario.
+    :parametros archivo: FileStorage de Flask, obtenido de un formulario.
     :return: un diccionario con los metadatos
     """
     try:
