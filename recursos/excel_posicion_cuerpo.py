@@ -2,7 +2,7 @@ import os
 import time
 import pandas as pd
 from integridad import FUN_VALIDAR_INTEGRIDAD
-from validador_de_cuerpo import FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO, obtener_posicion_hombro_derecho, postura_valida_cuerpo,eliminar_fondo
+from validador_de_cuerpo import obtener_posicion_hombro_izquierdo, obtener_posicion_hombro_derecho, postura_valida_cuerpo,eliminar_fondo
 from PIL import Image
 from validador_de_color import validar_imagen_por_color
 
@@ -53,7 +53,7 @@ for image_file in image_files:
         if validar_imagen_por_color(ruta_imagen) and postura_valida_cuerpo(ruta_imagen):
             rutas_img.append(hyperlink)
             imagen=eliminar_fondo(ruta_imagen)
-            posicion_hombro_izquierdo=FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO(imagen)
+            posicion_hombro_izquierdo=obtener_posicion_hombro_izquierdo(imagen)
             posicion_hombro_derecho=obtener_posicion_hombro_derecho(imagen)
             x_tope_inferior_izquierdo.append(posicion_hombro_izquierdo[0])
             y_tope_inferior_izquierdo.append(posicion_hombro_izquierdo[1])
