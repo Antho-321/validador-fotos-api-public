@@ -5,6 +5,7 @@ import io
 from PIL import Image
 
 from libreria.validadores.metadatos import FUN_VALIDAR_METADATOS
+from libreria.validadores.integridad import FUN_VALIDAR_INTEGRIDAD
 
 
 def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage):
