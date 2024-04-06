@@ -12,6 +12,7 @@ def validarImagen():
 
     archivo = request.files['imagen']
     res = FUN_VALIDAR_IMAGEN(archivo)
+    # res = FUN_VALIDAR_IMAGEN(archivo, cedula, etnia, nacionalidad)
     
     return jsonify(res)
 
