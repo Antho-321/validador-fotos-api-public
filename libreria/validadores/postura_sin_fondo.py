@@ -196,19 +196,17 @@ def FUN_ENCONTRAR_VALOR_TRANSPARENCIA_MAXIMO(pImagenSinFondo: Image.Image) -> in
             lintMayorValorTransparencia = pImagenSinFondo.getpixel((0, lintPosicionFila))[3]
     return lintMayorValorTransparencia
 
-# ruta_carpeta='validated_color'
-# image_files = os.listdir(ruta_carpeta)
-# valores_transparencia=[]
-# for image_file in image_files:
-#     ruta_imagen = os.path.join(ruta_carpeta, image_file)
-#     try:
-#         pImagenSinFondo = FUN_OBTENER_IMAGEN_SIN_FONDO(Image.open(ruta_imagen))
-#         valores_transparencia.append(FUN_ENCONTRAR_VALOR_TRANSPARENCIA_MAXIMO(pImagenSinFondo))
-#     except Exception as e:
-#         print(e)
+ruta_carpeta='validated_color'
+image_files = os.listdir(ruta_carpeta)
+valores_transparencia=[]
+for image_file in image_files:
+    ruta_imagen = os.path.join(ruta_carpeta, image_file)
+    try:
+        pImagenSinFondo = FUN_OBTENER_IMAGEN_SIN_FONDO(Image.open(ruta_imagen))
+        valores_transparencia.append((FUN_ENCONTRAR_VALOR_TRANSPARENCIA_MAXIMO(pImagenSinFondo), ruta_imagen))
+    except Exception as e:
+        print(e)
 
-# min_value=valores_transparencia[0]
-# for posicion in range(len(valores_transparencia)):
-#     if valores_transparencia[posicion]<min_value:
-#         min_value = valores_transparencia[posicion]
-# print(min_value)
+for posicion in range(len(valores_transparencia)):
+    if valores_transparencia[posicion][0]==0:
+        print(valores_transparencia[posicion])
