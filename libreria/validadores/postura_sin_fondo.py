@@ -5,8 +5,9 @@ from PIL import Image, ImageEnhance
 from rembg import remove
 from integridad import FUN_VALIDAR_INTEGRIDAD
 from adicional import FUN_GUARDAR_IMAGEN
+import cv2
 
-def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: Image.Image) -> bool:
+def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
     """
     Valida la postura del cuerpo de una persona presente en una imagen de acuerdo a criterios predefinidos.
 
@@ -17,7 +18,7 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: Image.Image) -> bool:
     lintPosicionYSuperior = FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(lpilImagenSinFondo)
     return FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal) and FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal) and 8 <= lintPosicionYSuperior <= 50
 
-def FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal: Image.Image) -> Image.Image:
+def FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal: np.ndarray) -> np.ndarray:
     """
     Obtiene una imagen sin fondo a partir de una imagen original.
 
@@ -26,17 +27,18 @@ def FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal: Image.Image) -> Image.Image:
     """
     return remove(pImagenOriginal)
 
-def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagenSinFondo: Image.Image) -> int:
+def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagenSinFondo: np.ndarray) -> int:
     """
     Obtiene la posición de la fila superior del cuerpo de una persona en una imagen sin fondo.
 
     :parametro pImagenSinFondo: Imagen de la persona sin fondo, de la cual se obtendrá la posición de la fila superior del cuerpo.
     :return: El índice de la fila superior del cuerpo de la persona. Si no se encuentra, devuelve -1.
     """
-    lintColumnas, lintFilas = pImagenSinFondo.size
+    lintFilas=pImagenSinFondo.shape[0]
+    lintColumnas=pImagenSinFondo.shape[1]
     for lintPosicionFila in range(lintFilas):
         for lintPosicionColumna in range(lintColumnas):
-            if FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo.getpixel((lintPosicionColumna, lintPosicionFila))):
+            if FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo[lintPosicionFila,lintPosicionColumna]):
                 return lintPosicionFila
     return -1
 
@@ -50,25 +52,25 @@ def FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pColor: tuple) -> bool:
     lintTransparencia = pColor[3]
     return lintTransparencia >= 248
 
-def FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal: Image.Image) -> bool:
+def FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal: np.ndarray) -> bool:
     """
     Valida el color del pixel inferior izquierdo de una imagen comparándolo con un valor específico
 
     :parametro pImagenOriginal: objeto de imagen PIL de la cual se obtendrá el color del píxel
     :return: True si el color del píxel coincide con el esperado, False en caso contrario
     """
-    return FUN_COMPARAR_COLOR(pImagenOriginal.getpixel((0,424)), -1, 110, False)
+    return FUN_COMPARAR_COLOR(pImagenOriginal[424,0], -1, 110, False)
 
-def FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal: Image.Image) -> bool:
+def FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal: np.ndarray) -> bool:
     """
     Valida el color del pixel inferior derecho de una imagen comparándolo con un valor específico
 
     :parametro pImagenOriginal: objeto de imagen PIL de la cual se obtendrá el color del píxel
     :return: True si el color del píxel coincide con el esperado, False en caso contrario
     """
-    return FUN_COMPARAR_COLOR(pImagenOriginal.getpixel((374,424)),-1,110,False)
+    return FUN_COMPARAR_COLOR(pImagenOriginal[424,374],-1,110,False)
 
-def FUN_VERIFICAR_COLOR_TRAJE_HOMBRO(pImagenSinFondo: Image.Image) -> bool:
+def FUN_VERIFICAR_COLOR_TRAJE_HOMBRO(pImagenSinFondo: np.ndarray) -> bool:
     """
     Verifica si el color del traje en el hombro izquierdo de una persona coincide con un color predefinido.
 
@@ -101,22 +103,25 @@ def FUN_COMPARAR_COLOR(pColor: list, pTipoComparacion: int, pValorComparacion: i
                 lbooResultado &= pColor[lintPosicion] > pValorComparacion
     return lbooResultado
 
-def FUN_OBTENER_POSICION_HOMBRO_DERECHO(pImagenSinFondo: Image.Image) -> tuple:
+def FUN_OBTENER_POSICION_HOMBRO_DERECHO(pImagenSinFondo: np.ndarray) -> tuple:
     """
     Obtiene la posición del hombro derecho de una persona en una imagen sin fondo.
 
     :parametro pImagenSinFondo: Una imagen sin fondo de la cual obtener la posición del hombro derecho.
     :return: Una tupla con la posición (x, y) del hombro derecho o (-1, -1) si no se encuentra.
     """
-    lndaPixeles = np.array(pImagenSinFondo)
-    lintPosicionUltimaColumna = lndaPixeles.shape[1] - 1
-    lintFilas=lndaPixeles.shape[0]
-    for lintPosicionFila in range(lintFilas):
-        if (FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo.getpixel((lintPosicionUltimaColumna-1,lintPosicionFila)))):
-            return (lintPosicionUltimaColumna,lintPosicionFila)
+    lintFilas=pImagenSinFondo.shape[0]
+    lintColumnas=pImagenSinFondo.shape[1]
+    for lintPosicionColumna in range(lintColumnas-1, -1, -1):
+        for lintPosicionFila in range(lintFilas):
+            # if (FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo.getpixel((lintPosicionUltimaColumna-1,lintPosicionFila)))):
+            #     return (lintPosicionUltimaColumna,lintPosicionFila)
+            # print((lintPosicionColumna,lintPosicionFila))
+            if (FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo[lintPosicionFila,lintPosicionColumna])):
+                return (lintPosicionColumna,lintPosicionFila)
     return (-1,-1)
 
-def FUN_OBTENER_COLOR_HOMBRO_IZQUIERDO(pImagenSinFondo: Image.Image) -> tuple:
+def FUN_OBTENER_COLOR_HOMBRO_IZQUIERDO(pImagenSinFondo: np.ndarray) -> tuple:
     """
     Obtiene el color promedio del hombro izquierdo de una persona en una imagen sin fondo.
 
@@ -127,7 +132,7 @@ def FUN_OBTENER_COLOR_HOMBRO_IZQUIERDO(pImagenSinFondo: Image.Image) -> tuple:
     ltupColorPromedio = FUN_OBTENER_COLOR_PROMEDIO(llisColoresHombroIzquierdo)
     return ltupColorPromedio
 
-def FUN_OBTENER_COLORES_HOMBRO_IZQUIERDO(pImagenSinFondo: Image.Image) -> list:
+def FUN_OBTENER_COLORES_HOMBRO_IZQUIERDO(pImagenSinFondo: np.ndarray) -> list:
     """
     Obtiene una lista de colores del hombro izquierdo de una persona en una imagen sin fondo.
 
@@ -141,22 +146,24 @@ def FUN_OBTENER_COLORES_HOMBRO_IZQUIERDO(pImagenSinFondo: Image.Image) -> list:
 
     for lintPosicionFila in range(ltupPosicionHombro[1], ltupPosicionHombro[1] + lintDimensionesCuadradoPixeles):
         for lintPosicionColumna in range(ltupPosicionHombro[0], ltupPosicionHombro[0] + lintDimensionesCuadradoPixeles):
-            llisPixelesPiel.append(pImagenSinFondo.getpixel((lintPosicionColumna, lintPosicionFila)))
+            llisPixelesPiel.append(pImagenSinFondo[lintPosicionFila,lintPosicionColumna])
     
     return llisPixelesPiel
 
-def FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO(pImagenSinFondo: Image.Image) -> tuple:
+def FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO(pImagenSinFondo: np.ndarray) -> tuple:
     """
     Obtiene la posición del hombro izquierdo de una persona en una imagen sin fondo
 
     :parametro pImagenSinFondo: objeto de imagen PIL sin fondo donde se buscará el hombro izquierdo
     :return: Una tupla con la posición (x, y) del hombro izquierdo, o (-1, -1) si no se encuentra
     """
-    lndaPixeles = np.array(pImagenSinFondo)
-    lintFilas = lndaPixeles.shape[0]
+    lintFilas = pImagenSinFondo.shape[0]
+    lintColumnas = pImagenSinFondo.shape[1]
     for lintPosicionFila in range(lintFilas):
-        if (FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo.getpixel((0, lintPosicionFila)))):
-            return (0, lintPosicionFila)
+        for lintPosicionColumna in range(lintColumnas):
+            # print((lintPosicionFila,lintPosicionColumna))
+            if (FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo[lintPosicionColumna,lintPosicionFila])):
+                return (lintPosicionFila,lintPosicionColumna)
     return (-1, -1)
 
 def FUN_OBTENER_COLOR_PROMEDIO(pColoresRGBA: list) -> tuple:
@@ -181,19 +188,20 @@ def FUN_OBTENER_COLOR_PROMEDIO(pColoresRGBA: list) -> tuple:
             round(lintSumaB / len(pColoresRGBA)), 
             round(lintSumaA / len(pColoresRGBA)))
 
-def FUN_ENCONTRAR_VALOR_TRANSPARENCIA_MAXIMO(pImagenSinFondo: Image.Image) -> int:
+def FUN_ENCONTRAR_VALOR_TRANSPARENCIA_MAXIMO(pImagenSinFondo: np.ndarray) -> int:
     """
     Encuentra el valor máximo de transparencia en la primera columna de una imagen sin fondo.
 
     :parametro pImagenSinFondo: objeto de imagen PIL que se va a examinar
     :return: El mayor valor de transparencia encontrado en la primera columna de la imagen
     """
-    lndaPixeles = np.array(pImagenSinFondo)
-    lintFilas = lndaPixeles.shape[0]
-    lintMayorValorTransparencia = pImagenSinFondo.getpixel((0, 0))[3]
+    lintFilas = pImagenSinFondo.shape[0]
+    lintColumnas = pImagenSinFondo.shape[1]
+    lintMayorValorTransparencia = pImagenSinFondo[0][0][3]
     for lintPosicionFila in range(lintFilas):
-        if (pImagenSinFondo.getpixel((0, lintPosicionFila))[3] > lintMayorValorTransparencia):
-            lintMayorValorTransparencia = pImagenSinFondo.getpixel((0, lintPosicionFila))[3]
+        for lintPosicionColumna in range(lintColumnas):
+            if pImagenSinFondo[lintPosicionFila][lintPosicionColumna][3]> lintMayorValorTransparencia:
+                lintMayorValorTransparencia=pImagenSinFondo[lintPosicionFila][lintPosicionColumna][3]
     return lintMayorValorTransparencia
 
 ruta_carpeta='validated_color'
@@ -202,13 +210,14 @@ valores_transparencia=[]
 for image_file in image_files:
     ruta_imagen = os.path.join(ruta_carpeta, image_file)
     try:
-        pImagenSinFondo = FUN_OBTENER_IMAGEN_SIN_FONDO(Image.open(ruta_imagen))
+        pImagenSinFondo = FUN_OBTENER_IMAGEN_SIN_FONDO(cv2.imread(ruta_imagen))
         valores_transparencia.append((FUN_ENCONTRAR_VALOR_TRANSPARENCIA_MAXIMO(pImagenSinFondo), ruta_imagen))
     except Exception as e:
         print(e)
 
+mayor_valor_transparencia=valores_transparencia[0]
 for posicion in range(len(valores_transparencia)):
-    if valores_transparencia[posicion][0]==0:
-        print(valores_transparencia[posicion])
+    if valores_transparencia[posicion][0]>mayor_valor_transparencia[0]:
+        mayor_valor_transparencia=valores_transparencia[posicion]
 
-print()
+print(mayor_valor_transparencia)

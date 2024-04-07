@@ -1,4 +1,5 @@
 from PIL import Image
+import cv2
 def FUN_GUARDAR_IMAGEN(pImagen: Image.Image, pNombreArchivo: str, pFormatoMinusculas: str) -> None:
     """
     Guarda una imagen en el formato especificado
@@ -8,4 +9,5 @@ def FUN_GUARDAR_IMAGEN(pImagen: Image.Image, pNombreArchivo: str, pFormatoMinusc
     :parametro pFormatoMinusculas: formato en minúsculas en el que se guardará la imagen
     :return: None
     """
-    pImagen.save(f'{pNombreArchivo}.{pFormatoMinusculas}', f'{pFormatoMinusculas.upper()}')
+    # pImagen.save(f'{pNombreArchivo}.{pFormatoMinusculas}', f'{pFormatoMinusculas.upper()}')
+    cv2.imwrite(f'{pNombreArchivo}.{pFormatoMinusculas}', pImagen)

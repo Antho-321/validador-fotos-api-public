@@ -3,6 +3,7 @@ import io
 from PIL import Image, ImageEnhance
 import requests
 import cv2
+import numpy as np
 
 def FUN_VALIDAR_COLOR(pColor: tuple) -> bool:
     """
@@ -37,77 +38,82 @@ def FUN_COMPARAR_COLOR(pColor: list, pTipoComparacion: int, pValorComparacion: i
                 lbooResultado &= pColor[lintPosicion] > pValorComparacion
     return lbooResultado
 
-def FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO(pImagen: Image.Image) -> tuple:
+def FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO(pImagen: np.ndarray) -> tuple:
     """
     Obtiene la posición del hombro izquierdo de una persona en una imagen
 
     :parametro pImagen: objeto de imagen PIL donde se buscará el hombro izquierdo
     :return: Una tupla con la posición (x, y) del hombro izquierdo, o (-1, -1) si no se encuentra
     """
-    lintColumnas, lintFilas = pImagen.size
+    lintFilas=pImagen.shape[0]
+    lintColumnas=pImagen.shape[1]
     for lintPosicionColumna in range(lintColumnas):
         for lintPosicionFila in range(lintFilas-1, -1, -1):
-            if not FUN_VALIDAR_COLOR(pImagen.getpixel((lintPosicionColumna, lintPosicionFila-1))):
+            if not FUN_VALIDAR_COLOR(pImagen[lintPosicionFila-1,lintPosicionColumna]):
                 return (lintPosicionColumna, lintPosicionFila)
     return (-1, -1)
 
-def FUN_OBTENER_POSICION_HOMBRO_DERECHO(pImagen: Image.Image) -> tuple:
+def FUN_OBTENER_POSICION_HOMBRO_DERECHO(pImagen: np.ndarray) -> tuple:
     """
     Obtiene la posición del hombro derecho de una persona en una imagen.
 
     :parametro pImagen: Una imagen de la cual obtener la posición del hombro derecho.
     :return: Una tupla con la posición (x, y) del hombro derecho o (-1, -1) si no se encuentra.
     """
-    lintColumnas, lintFilas = pImagen.size
+    lintFilas=pImagen.shape[0]
+    lintColumnas=pImagen.shape[1]
     for lintPosicionColumna in range(lintColumnas-1,-1,-1):
         for lintPosicionFila in range(lintFilas-1,-1,-1):
-            if (not FUN_VALIDAR_COLOR(pImagen.getpixel((lintPosicionColumna, lintPosicionFila-1)))):
+            if (not FUN_VALIDAR_COLOR(pImagen[lintPosicionFila-1,lintPosicionColumna])):
                 return (lintPosicionColumna,lintPosicionFila)
     return (-1, -1)
 
-def FUN_OBTENER_POSICION_CUERPO_IZQUIERDA(pImagen: Image.Image) -> tuple:
+def FUN_OBTENER_POSICION_CUERPO_IZQUIERDA(pImagen: np.ndarray) -> tuple:
     """
     Obtiene la posición de la parte izquierda del cuerpo de una persona en una imagen.
 
     :parametro pImagen: Una imagen de la cual obtener la posición de la parte izquierda del cuerpo.
     :return: Una tupla con la posición (x, y) de la parte izquierda del cuerpo o (-1, -1) si no se encuentra.
     """
-    lintColumnas, lintFilas = pImagen.size
+    lintFilas=pImagen.shape[0]
+    lintColumnas=pImagen.shape[1]
     for lintPosicionColumna in range(lintColumnas):
         for lintPosicionFila in range(lintFilas-1,-1,-1):
-            if FUN_VALIDAR_COLOR(pImagen.getpixel((lintPosicionColumna, lintPosicionFila))):
+            if FUN_VALIDAR_COLOR(pImagen[lintPosicionFila,lintPosicionColumna]):
                 return (lintPosicionColumna,lintPosicionFila)
     return (-1, -1)
 
-def FUN_OBTENER_POSICION_CUERPO_DERECHA(pImagen: Image.Image) -> tuple:
+def FUN_OBTENER_POSICION_CUERPO_DERECHA(pImagen: np.ndarray) -> tuple:
     """
     Obtiene la posición de la parte derecha del cuerpo de una persona en una imagen.
 
     :parametro pImagen: Una imagen de la cual obtener la posición de la parte derecha del cuerpo.
     :return: Una tupla con la posición (x, y) de la parte derecha del cuerpo o (-1, -1) si no se encuentra.
     """
-    lintColumnas, lintFilas = pImagen.size
+    lintFilas=pImagen.shape[0]
+    lintColumnas=pImagen.shape[1]
     for lintPosicionFila in range(lintFilas-1, -1, -1):
         for lintPosicionColumna in range(lintColumnas-1, -1, -1):
-            if FUN_VALIDAR_COLOR(pImagen.getpixel((lintPosicionColumna, lintPosicionFila))):
-                return lintPosicionColumna, lintPosicionFila
+            print((lintPosicionColumna, lintPosicionFila))
+            if FUN_VALIDAR_COLOR(pImagen[lintPosicionFila,lintPosicionColumna]):
+                return (lintPosicionColumna, lintPosicionFila)
     return (-1,-1)
 
-def FUN_OBTENER_COLORES_HOMBRO_IZQUIERDO(pImagenSinFondo: Image.Image) -> list:
+def FUN_OBTENER_COLORES_HOMBRO_IZQUIERDO(pImagen: np.ndarray) -> list:
     """
     Obtiene una lista de colores del hombro izquierdo de una persona en una imagen sin fondo.
 
-    :parametro pImagenSinFondo: Imagen de la persona sin fondo, de la cual se extraerán los colores del hombro izquierdo.
+    :parametro pImagen: Imagen de la persona, de la cual se extraerán los colores del hombro izquierdo.
     :return: Una lista de tuplas que representan los colores de los pixeles en el área del hombro izquierdo.
     """
     llisPixelesPiel = []
-    ltupPosicionHombro = FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO(pImagenSinFondo)
+    ltupPosicionHombro = FUN_OBTENER_POSICION_HOMBRO_IZQUIERDO(pImagen)
 
     lintDimensionesCuadradoPixeles = 10
 
     for lintPosicionFila in range(ltupPosicionHombro[1], ltupPosicionHombro[1] + lintDimensionesCuadradoPixeles):
         for lintPosicionColumna in range(ltupPosicionHombro[0], ltupPosicionHombro[0] + lintDimensionesCuadradoPixeles):
-            llisPixelesPiel.append(pImagenSinFondo.getpixel((lintPosicionColumna, lintPosicionFila)))
+            llisPixelesPiel.append(pImagen[lintPosicionFila,lintPosicionColumna])
     
     return llisPixelesPiel
 
@@ -133,41 +139,42 @@ def FUN_OBTENER_COLOR_PROMEDIO(pColoresRGBA: list) -> tuple:
             round(lintSumaB / len(pColoresRGBA)), 
             round(lintSumaA / len(pColoresRGBA)))
 
-def FUN_VERIFICAR_COLOR_TRAJE_HOMBRO(pImagenSinFondo: Image.Image) -> bool:
+def FUN_VERIFICAR_COLOR_TRAJE_HOMBRO(pImagen: np.ndarray) -> bool:
     """
     Verifica si el color del traje en el hombro izquierdo de una persona coincide con un color predefinido.
 
-    :parametro pImagenSinFondo: Imagen de la persona sin fondo, de la cual se obtendrá el color del hombro izquierdo.
+    :parametro pImagen: Imagen de la persona, de la cual se obtendrá el color del hombro izquierdo.
     :return: True si el color coincide con los valores predefinidos, False en caso contrario.
     """
-    return FUN_COMPARAR_COLOR(FUN_OBTENER_COLOR_HOMBRO_IZQUIERDO(pImagenSinFondo), -1, 110, False)
+    return FUN_COMPARAR_COLOR(FUN_OBTENER_COLOR_HOMBRO_IZQUIERDO(pImagen), -1, 110, False)
 
-def FUN_OBTENER_COLOR_HOMBRO_IZQUIERDO(pImagenSinFondo: Image.Image) -> tuple:
+def FUN_OBTENER_COLOR_HOMBRO_IZQUIERDO(pImagen: np.ndarray) -> tuple:
     """
     Obtiene el color promedio del hombro izquierdo de una persona en una imagen sin fondo.
 
-    :parametro pImagenSinFondo: Imagen de la persona sin fondo, de la cual se obtendrá el color promedio del hombro izquierdo.
+    :parametro pImagen: Imagen de la persona, de la cual se obtendrá el color promedio del hombro izquierdo.
     :return: Una tupla que representa el color promedio del hombro izquierdo.
     """
-    llisColoresHombroIzquierdo = FUN_OBTENER_COLORES_HOMBRO_IZQUIERDO(pImagenSinFondo)
+    llisColoresHombroIzquierdo = FUN_OBTENER_COLORES_HOMBRO_IZQUIERDO(pImagen)
     ltupColorPromedio = FUN_OBTENER_COLOR_PROMEDIO(llisColoresHombroIzquierdo)
     return ltupColorPromedio
 
-def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagen: Image.Image) -> int:
+def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagen: np.ndarray) -> int:
     """
     Obtiene la posición de la fila superior del cuerpo de una persona en una imagen.
 
     :parametro pImagen: Imagen de la persona de la cual se obtendrá la posición de la fila superior del cuerpo.
     :return: El índice de la fila superior del cuerpo de la persona. Si no se encuentra, devuelve -1.
     """
-    lintColumnas, lintFilas = pImagen.size
+    lintFilas=pImagen.shape[0]
+    lintColumnas=pImagen.shape[1]
     for lintPosicionFila in range(lintFilas):
         for lintPosicionColumna in range(lintColumnas):
-            if FUN_VALIDAR_COLOR(pImagen.getpixel((lintPosicionColumna, lintPosicionFila))):
+            if FUN_VALIDAR_COLOR(pImagen[lintPosicionFila,lintPosicionColumna]):
                 return lintPosicionFila
     return -1
 
-def FUN_VALIDAR_POSTURA_CUERPO(pImagen: Image.Image) -> bool:
+def FUN_VALIDAR_POSTURA_CUERPO(pImagen: np.ndarray) -> bool:
     """
     Valida la postura del cuerpo de una persona presente en una imagen de acuerdo a criterios predefinidos.
 
