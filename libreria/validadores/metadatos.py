@@ -27,7 +27,7 @@ def FUN_VALIDAR_METADATOS(pImagen: dict, pArchivo: str):
         FUN_VALIDAR_METADATOS_INDIVIDUAL(ldicObservaciones, ldicMetadatos)
         
         if len(ldicObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
-            ldicMetadatos['valido'] = False
+            ldicMetadatos['valido'] = str(False)
             ldicMetadatos['observaciones'] = ldicObservaciones
 
         return ldicMetadatos
@@ -45,23 +45,23 @@ def FUN_OBTENER_METADATOS(pImagen: Image, pArchivo:FileStorage):
     :return: un diccionario con los metadatos
     """
     try:
-        lNombreArchivo = pArchivo.filename
-        lNombreImagen, lExtensionImagen = os.path.splitext(lNombreArchivo)
+        lstrNombreArchivo = pArchivo.filename
+        lstrNombreImagen, lstrExtensionImagen = os.path.splitext(lstrNombreArchivo)
 
-        lFormato = pImagen.format
-        lTamanio = pImagen.size
+        lstrFormato = pImagen.format
+        larrTamanio = pImagen.size
         
         pArchivo.seek(0, 2)
-        lPeso = pArchivo.tell() # / (1024 * 1024) para peso en MB
+        lintPeso = pArchivo.tell() # / (1024 * 1024) para peso en MB
 
         metadatos = {
-            "valido": True,
-            "nombre": lNombreImagen,
-            "extension": lExtensionImagen,
-            "formato": lFormato,
-            "ancho": lTamanio[0],
-            "alto": lTamanio[1],
-            "peso": lPeso,
+            "valido": str(True),
+            "nombre": lstrNombreImagen,
+            "extension": lstrExtensionImagen,
+            "formato": lstrFormato,
+            "ancho": larrTamanio[0],
+            "alto": larrTamanio[1],
+            "peso": lintPeso,
         }
         return metadatos
     except:
