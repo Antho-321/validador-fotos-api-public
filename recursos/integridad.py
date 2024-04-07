@@ -12,4 +12,3 @@ def FUN_VALIDAR_INTEGRIDAD(pImagen: Image.Image) -> bool:
     except:
         return False
     
-print()
