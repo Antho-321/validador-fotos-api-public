@@ -5,6 +5,7 @@ import io
 from PIL import Image
 
 from libreria.validadores.metadatos import FUN_VALIDAR_METADATOS
+from libreria.validadores.fondo import FUN_VALIDAR_FONDO
 
 
 def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage):
@@ -17,21 +18,24 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage):
     try:
         #Transformaciones
         lImagenNP = np.fromstring(pArchivo.read(), np.uint8) #Tranforma el archivo a formato npArray
-        lImagenCV = cv2.imdecode(lImagenNP, cv2.IMREAD_COLOR) 
-        lImagenPIL = Image.open(io.BytesIO(lImagenNP))
+        lImagenNP2 = np.frombuffer(lImagenNP, np.uint8)
+        lImagenCV = cv2.imdecode(lImagenNP2, cv2.IMREAD_COLOR) 
 
+        lImagenPIL = Image.open(io.BytesIO(lImagenNP))
 
         #Validaciones
         lValidacionMetadatos = FUN_VALIDAR_METADATOS(lImagenPIL, pArchivo)
-
+        lValidacionFondo = FUN_VALIDAR_FONDO(lImagenCV)
 
         lResultadoValidaciones = {
-            'valido' : False,
-            'metadatos' : lValidacionMetadatos
+            'valido' : str(False),
+            'metadatos' : lValidacionMetadatos,
+            'fondo' : lValidacionFondo
         }
-
+        print(lResultadoValidaciones)
         return lResultadoValidaciones
-    except:
+    except Exception as e:
+        print(e)
         return {
-            "error": "Error al procesar la imagen"
+            "error": "Error al procesar la imagen",
         } 
