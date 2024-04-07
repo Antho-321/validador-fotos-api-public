@@ -210,3 +210,5 @@ for image_file in image_files:
 for posicion in range(len(valores_transparencia)):
     if valores_transparencia[posicion][0]==0:
         print(valores_transparencia[posicion])
+
+print()
