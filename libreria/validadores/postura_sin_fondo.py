@@ -215,9 +215,9 @@ for image_file in image_files:
     except Exception as e:
         print(e)
 
-mayor_valor_transparencia=valores_transparencia[0]
+menor_valor_transparencia=valores_transparencia[0]
 for posicion in range(len(valores_transparencia)):
-    if valores_transparencia[posicion][0]>mayor_valor_transparencia[0]:
-        mayor_valor_transparencia=valores_transparencia[posicion]
+    if valores_transparencia[posicion][0]<menor_valor_transparencia[0]:
+        menor_valor_transparencia=valores_transparencia[posicion]
 
-print(mayor_valor_transparencia)
+print(menor_valor_transparencia)
