@@ -14,8 +14,8 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
     :parametro pImagenOriginal: Imagen sin modificaciones en la cual se validará la postura del cuerpo.
     :return: True si la postura del cuerpo es correcta, False en caso contrario.
     """
-    lpilImagenSinFondo = FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal)
-    lintPosicionYSuperior = FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(lpilImagenSinFondo)
+    lcv2ImagenSinFondo = FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal)
+    lintPosicionYSuperior = FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(lcv2ImagenSinFondo)
     return FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal) and FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal) and 8 <= lintPosicionYSuperior <= 50
 
 def FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal: np.ndarray) -> np.ndarray:
@@ -213,11 +213,11 @@ for image_file in image_files:
         pImagenSinFondo = FUN_OBTENER_IMAGEN_SIN_FONDO(cv2.imread(ruta_imagen))
         valores_transparencia.append((FUN_ENCONTRAR_VALOR_TRANSPARENCIA_MAXIMO(pImagenSinFondo), ruta_imagen))
     except Exception as e:
-        print(e)
+        print((e,ruta_imagen))
 
-menor_valor_transparencia=valores_transparencia[0]
-for posicion in range(len(valores_transparencia)):
-    if valores_transparencia[posicion][0]<menor_valor_transparencia[0]:
-        menor_valor_transparencia=valores_transparencia[posicion]
+# menor_valor_transparencia=valores_transparencia[0]
+# for posicion in range(len(valores_transparencia)):
+#     if valores_transparencia[posicion][0]<menor_valor_transparencia[0]:
+#         menor_valor_transparencia=valores_transparencia[posicion]
 
-print(menor_valor_transparencia)
+# print(menor_valor_transparencia)
