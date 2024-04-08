@@ -94,7 +94,6 @@ def FUN_OBTENER_POSICION_CUERPO_DERECHA(pImagen: np.ndarray) -> tuple:
     lintColumnas=pImagen.shape[1]
     for lintPosicionFila in range(lintFilas-1, -1, -1):
         for lintPosicionColumna in range(lintColumnas-1, -1, -1):
-            print((lintPosicionColumna, lintPosicionFila))
             if FUN_VALIDAR_COLOR(pImagen[lintPosicionFila,lintPosicionColumna]):
                 return (lintPosicionColumna, lintPosicionFila)
     return (-1,-1)
