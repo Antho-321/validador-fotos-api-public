@@ -53,7 +53,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         return lResultadoValidaciones
     except Exception as e:
         return {
-            "error": "Error al procesar la imagen",
+            "error": "Error al procesar la imagen asdf",
             "a": str(e)
         } 
 
@@ -66,7 +66,7 @@ def FUN_VALIDAR_RESULTADOS(pdictMetadatos:dict, pdictFondo:dict, pdicRostro:dict
     :parametros pdicRostro: dict con las validaciones de rostro
     :return: un diccionario con el resultado de la validación
     """
-    lValidaciones = [pdictMetadatos, pdictFondo, pdicRostro]
+    # lValidaciones = [pdictMetadatos, pdictFondo, pdicRostro]
 
 
 
