@@ -37,18 +37,18 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
             return {"error": "El rostro esta muy cerca o muy lejano en la fotografia", "porcentaje": str(lPorcentaje),"valido": str(False)}
         
         if not lAutenticacion[0]:
-            return {"error": "La foto no coincide con la foto de la cedula", "valido": str(False)}
+            return {"error": "La imagen seleccionada no coincide con la foto de la cedula", "valido": str(False)}
 
+        lValidacionFinal = str(res['autenticacion'] and res['info-rostro']['valido'])
         res = {
             "autenticacion": str(lAutenticacion[0]),
             "coincidencia": lPrecision,
-            "rostro": {
+            "info-rostro": {
                 "porcentaje": lPorcentaje,
-                "valido": str(True)
+                "valido": lValidacionFinal
             }
         }
 
-        res['valido'] = str(res['autenticacion'] and res['rostro']['valido'])
         return res
     except:
         return {
@@ -68,10 +68,10 @@ def FUN_VALIDAR_ROSTRO(pImagen:cv2):
         lbooPorcentajeValido = FUN_VALIDAR_PORCENTAJE_ROSTRO(lPorcentaje)
 
         return {
-            'rostro': {
-                'porcentaje': lPorcentaje,
-                'valido': str(lbooPorcentajeValido)
-            }
+
+            'porcentaje': lPorcentaje,
+            'valido': str(lbooPorcentajeValido)
+            
         }
     except:
         return {
@@ -164,7 +164,7 @@ def FUN_VALIDAR_PORCENTAJE_ROSTRO(pPorcentaje:int):
     :return: True si el porcentaje de rostro es mayor a 50
     """
 
-    return pPorcentaje < 22
+    return pPorcentaje < 25
 
 # def FUN_VALIDAR_PORCENTAJE_ROSTRO(pImagen:np.ndarray):
 #     """
