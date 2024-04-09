@@ -33,7 +33,8 @@ def FUN_VALIDAR_FONDO(pImagen:cv2):
         return ljsonDatosFondo
     except:
         return {
-            'error': "Error al VALIDAR el fondo de la imagen"
+            'error': "Error al VALIDAR el fondo de la imagen",
+            "valido": str(False)
         }
 
 

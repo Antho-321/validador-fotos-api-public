@@ -34,7 +34,8 @@ def FUN_VALIDAR_METADATOS(pImagen: dict, pArchivo: str):
 
     except:
         return {
-            'error': "Error al VALIDAR los metadatos de la imagen"
+            'error': "Error al VALIDAR los metadatos de la imagen",
+            "valido": str(False)
         }
 
 def FUN_OBTENER_METADATOS(pImagen: Image, pArchivo:FileStorage):
@@ -66,7 +67,8 @@ def FUN_OBTENER_METADATOS(pImagen: Image, pArchivo:FileStorage):
         return metadatos
     except:
         return {
-            'error': "Error al OBTENER los metadatos de la imagen"
+            'error': "Error al OBTENER los metadatos de la imagen",
+            "valido": str(False)
         }
 
 def FUN_VALIDAR_METADATOS_INDIVIDUAL(pdicObservaciones:dict, pdicMetadatos:dict):
