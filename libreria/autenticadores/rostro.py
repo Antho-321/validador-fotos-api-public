@@ -11,7 +11,6 @@ C_intAreaFoto = 375*425
 
 
 def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
-
     """
     Valida si una imagen contiene un rostro
     
@@ -34,11 +33,22 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
         lPrecision = FUN_CALCULAR_PRECISION_COMPARACION(lRostroCodificado, lFotoCedulaCodificada)
         lPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
 
+        if not FUN_VALIDAR_PORCENTAJE_ROSTRO(lPorcentaje):
+            return {"error": "El rostro esta muy cerca o muy lejano en la fotografia", "porcentaje": str(lPorcentaje),"valido": str(False)}
+        
+        if not lAutenticacion[0]:
+            return {"error": "La foto no coincide con la foto de la cedula", "valido": str(False)}
+
         res = {
-            "valido": str(lAutenticacion[0]),
+            "autenticacion": str(lAutenticacion[0]),
             "coincidencia": lPrecision,
-            "porcentaje-rostro": lPorcentaje
+            "rostro": {
+                "porcentaje": lPorcentaje,
+                "valido": str(True)
+            }
         }
+
+        res['valido'] = str(res['autenticacion'] and res['rostro']['valido'])
         return res
     except:
         return {
@@ -46,6 +56,28 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
             "valido": str(False)
         }
 
+def FUN_VALIDAR_ROSTRO(pImagen:cv2):
+    """
+    Valida una imagen sin autenticar
+
+    :parametros pImagen: np.ndarray de Numpy, obtenido de una imagen.
+    :return: True si la imagen contiene un rostro
+    """
+    try:
+        lPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
+        lbooPorcentajeValido = FUN_VALIDAR_PORCENTAJE_ROSTRO(lPorcentaje)
+
+        return {
+            'rostro': {
+                'porcentaje': lPorcentaje,
+                'valido': str(lbooPorcentajeValido)
+            }
+        }
+    except:
+        return {
+            'error': "Error al VALIDAR el rostro en la imagen",
+            "valido": str(False)
+        }
 
 def FUN_CODIFICAR_ROSTROS(pImagen:np.ndarray):
     """
@@ -123,3 +155,23 @@ def FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen:np.ndarray):
 
     lPorcentajeRostro = (lAreaRostro / C_intAreaFoto) * 100
     return lPorcentajeRostro
+
+def FUN_VALIDAR_PORCENTAJE_ROSTRO(pPorcentaje:int):
+    """
+    Valida el porcentaje de rostro de una imagen
+
+    :parametros pImagen: np.ndarray de Numpy, obtenido de una imagen.
+    :return: True si el porcentaje de rostro es mayor a 50
+    """
+
+    return pPorcentaje < 22
+
+# def FUN_VALIDAR_PORCENTAJE_ROSTRO(pImagen:np.ndarray):
+#     """
+#     Valida el porcentaje de rostro de una imagen
+
+#     :parametros pImagen: np.ndarray de Numpy, obtenido de una imagen.
+#     :return: True si el porcentaje de rostro es mayor a 50
+#     """
+#     pPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
+#     return pPorcentaje > 50
