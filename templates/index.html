@@ -51,7 +51,7 @@
                 <button type="button" onclick="enviarFormulario()" class="btn btn-primary">Enviar</button>
             </div>
         </form>
-        <textarea id="respuesta" class="form-control" rows="10" style="overflow-y: scroll;"></textarea>
+        <pre class="order border-danger overflow-auto" id="respuesta"></pre>
     </div>
 
     <script>
@@ -73,7 +73,10 @@
             xhr.open('POST', '/validar-imagen', true);
             xhr.send(formData);
         }
+
     </script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
 </body>
 
 </html>
