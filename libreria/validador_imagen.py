@@ -6,6 +6,8 @@ from PIL import Image
 
 from libreria.validadores.metadatos import FUN_VALIDAR_METADATOS
 from libreria.validadores.fondo import FUN_VALIDAR_FONDO
+from libreria.validadores.postura import FUN_VALIDAR_POSTURA_CUERPO
+
 from libreria.autenticadores.rostro import FUN_AUTENTICAR_ROSTRO, FUN_VALIDAR_ROSTRO
 
 
@@ -39,25 +41,27 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         }
 
         if pNacionalidad.lower() == "ecuatoriana":
-            lAutenticacionRostro = FUN_AUTENTICAR_ROSTRO(lImagenNPArray, pCedula)
-            lResultadoValidaciones['rostro'] = lAutenticacionRostro
+            lValidacionRostro = FUN_AUTENTICAR_ROSTRO(lImagenNPArray, pCedula)
+            lResultadoValidaciones['rostro'] = lValidacionRostro
         else:
-            lResultadoValidaciones['rostro'] = FUN_VALIDAR_ROSTRO(lImagenNPArray)
+            lValidacionRostro = FUN_VALIDAR_ROSTRO(lImagenNPArray)
+            lResultadoValidaciones['rostro'] = lValidacionRostro
 
-
-        # if pEtnia.lower() == "mestiza":
-            # lResultadoValidaciones['vestimenta'] = "True"
+        lValidacionPostura = {'valido': str(False)}
+        if pEtnia.lower() == "mestizo":
+            lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO(lImagenNPArray)
+            lResultadoValidaciones['postura'] = lValidacionPostura
         
-        lResultadoValidaciones['valido'] = FUN_VALIDAR_RESULTADOS(lValidacionMetadatos, lValidacionFondo, lResultadoValidaciones['rostro'])
+        lResultadoValidaciones['valido'] = FUN_VALIDAR_RESULTADOS(lValidacionMetadatos, lValidacionFondo, lValidacionRostro, lValidacionPostura)
 
         return lResultadoValidaciones
     except Exception as e:
         return {
-            "error": "Error al procesar la imagen asdf",
+            "error": "Error al procesar la imagen",
             "a": str(e)
         } 
 
-def FUN_VALIDAR_RESULTADOS(pdictMetadatos:dict, pdictFondo:dict, pdicRostro:dict):
+def FUN_VALIDAR_RESULTADOS(pdictMetadatos:dict, pdictFondo:dict, pdicRostro:dict, pdicPostura:dict=True):
     """
     Toma todas la validaciones individuales y determina si es valido o no
 
@@ -70,4 +74,4 @@ def FUN_VALIDAR_RESULTADOS(pdictMetadatos:dict, pdictFondo:dict, pdicRostro:dict
 
 
 
-    return pdictMetadatos['valido'] and pdictFondo['valido'] and pdicRostro['valido']
+    return pdictMetadatos['valido'] and pdictFondo['valido'] and pdicRostro['valido'] and pdicPostura['valido']
