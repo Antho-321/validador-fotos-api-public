@@ -11,8 +11,11 @@ app = Flask(__name__)
 def validarImagen():
 
     archivo = request.files['imagen']
-    res = FUN_VALIDAR_IMAGEN(archivo)
-    # res = FUN_VALIDAR_IMAGEN(archivo, cedula, etnia, nacionalidad)
+    cedula = request.form['cedula']
+    etnia = request.form['etnia']
+    nacionalidad = request.form['nacionalidad']
+    res = FUN_VALIDAR_IMAGEN(archivo,pCedula=cedula,pNacionalidad=nacionalidad,pEtnia=etnia)
+
     
     return jsonify(res)
 
