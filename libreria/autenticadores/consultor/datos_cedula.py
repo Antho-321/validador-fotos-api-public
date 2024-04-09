@@ -40,3 +40,4 @@ def FUN_OBTENER_FOTO_CEDULA(pstrCedula:str, pstrTipoInformacion="fotoCedulaBase6
         return resultado
     else:
         return f"Error: La solicitud ha fallado con el código de estado {respuesta.status_code}."
+    
