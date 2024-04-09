@@ -1,9 +1,4 @@
-import os
-import io
 import numpy as np
-from PIL import Image, ImageEnhance
-from integridad import FUN_VALIDAR_INTEGRIDAD
-import cv2
 
 def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
     """
@@ -130,10 +125,3 @@ def FUN_OBTENER_COLOR_PROMEDIO(pColoresRGBA: list) -> tuple:
             round(lintSumaG / len(pColoresRGBA)), 
             round(lintSumaB / len(pColoresRGBA)), 
             round(lintSumaA / len(pColoresRGBA)))
-
-# menor_valor_transparencia=valores_transparencia[0]
-# for posicion in range(len(valores_transparencia)):
-#     if valores_transparencia[posicion][0]<menor_valor_transparencia[0]:
-#         menor_valor_transparencia=valores_transparencia[posicion]
-
-# print(menor_valor_transparencia)
