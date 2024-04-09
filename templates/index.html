@@ -24,6 +24,26 @@
 
     <div class="container">
         <form class="col-auto" action="/validar-imagen" method="post" enctype="multipart/form-data">
+            <div class="row g-3">
+                <div class="col-sm-7">
+                    <input type="text" class="form-control" placeholder="Cedula" name="cedula" aria-label="Cedula">
+                </div>
+                <div class="col-sm">
+                    <select class="form-select" aria-label="Nationality" name="nacionalidad">
+                        <option selected>Elija la nacionalidad</option>
+                        <option value="ecuatoriana">Ecuatoriana</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <select class="form-select" aria-label="Ethnicity" name="etnia">
+                        <option selected>Elija la etnia</option>
+                        <option value="mestizo">Mestizo</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            
             <div class="mb-3">
                 <label class="form-label" for="imagen">Seleccionar Imágen</label>
                 <input class="form-control" type="file" name="imagen" id="input_imagen" />
