@@ -1,7 +1,7 @@
 import requests
+import os
 from xml.etree import ElementTree as ET
 from dotenv import load_dotenv
-import os
 
 load_dotenv()
 
