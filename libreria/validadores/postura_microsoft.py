@@ -2,7 +2,6 @@ import requests
 import cv2
 import numpy as np
 import os
-from adicional import FUN_GUARDAR_IMAGEN
 from urllib.parse import unquote
 from dotenv import load_dotenv
 
