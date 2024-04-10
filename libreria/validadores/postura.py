@@ -1,8 +1,8 @@
-import numpy as np
+import numpy
 import mediapipe as mp
 import cv2
 
-def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
+def FUN_VALIDAR_POSTURA_CUERPO(pImagen: numpy.ndarray) -> bool:
     """
     Valida la postura del cuerpo de una persona presente en una imagen de acuerdo a criterios predefinidos.
 
@@ -10,24 +10,32 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
     :return: True si la postura del cuerpo es correcta, False en caso contrario.
     """
     try:
-        lbooColorCuerpoIzquierda = FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal)
-        lbooColorCuerpoDerecha = FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal)
-        lintPosicionYSuperior = FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagenOriginal)
+        lbooColorCuerpoIzquierda = FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagen)
+        lbooColorCuerpoDerecha = FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagen)
+        lintPosicionYSuperior = FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagen)
         lbooPosicionCabeza = 8 <= lintPosicionYSuperior <= 50
-
+        llisPosicionesHombros = FUN_OBTENER_POSICIONES_HOMBROS(pImagen)
+        ltupPosicionHombroIzquierdo = llisPosicionesHombros[0]
+        ltupPosicionHombroDerecho = llisPosicionesHombros[1]
+        lbooInclinacionValida=abs(ltupPosicionHombroIzquierdo[1]-ltupPosicionHombroDerecho[1])==15
+        if not lbooInclinacionValida:
+            return {
+                'observaciones': "Asegúrese de que su cuerpo esté recto",
+                'valido': str(False)
+            }
         if not lbooColorCuerpoIzquierda:
             return {
-                'observaciones': "Asegurese de que su cuerpo cubra el lado izquierdo de la fotografía",
+                'observaciones': "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía",
                 'valido': str(False)
             }
         if not lbooColorCuerpoDerecha:
             return {
-                'observaciones': "Asegurese de que su cuerpo cubra el lado derecho de la fotografía",
+                'observaciones': "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía",
                 'valido': str(False)
             }
         if not lbooPosicionCabeza:
             return {
-                'observaciones': "Asegurese de que haya un espacio blanco sobre su cabeza",
+                'observaciones': "Asegúrese de que haya un espacio blanco sobre su cabeza",
                 'valido': str(False)
             }
 
@@ -40,7 +48,7 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
             'valido': str(False)
         }
 
-def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagen: np.ndarray) -> int:
+def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagen: numpy.ndarray) -> int:
     """
     Obtiene la posición de la fila superior del cuerpo de una persona en una imagen.
 
@@ -64,7 +72,7 @@ def FUN_VALIDAR_COLOR(pColor: tuple) -> bool:
     """
     return FUN_COMPARAR_COLOR(pColor, -1, 240, True)
 
-def FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal: np.ndarray) -> bool:
+def FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal: numpy.ndarray) -> bool:
     """
     Valida el color del pixel inferior izquierdo de una imagen comparándolo con un valor específico
 
@@ -73,7 +81,7 @@ def FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(pImagenOriginal: np.ndarray) -> bool:
     """
     return FUN_COMPARAR_COLOR(pImagenOriginal[424,0], -1, 110, False)
 
-def FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal: np.ndarray) -> bool:
+def FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal: numpy.ndarray) -> bool:
     """
     Valida el color del pixel inferior derecho de una imagen comparándolo con un valor específico
 
@@ -84,7 +92,7 @@ def FUN_VALIDAR_COLOR_CUERPO_DERECHA(pImagenOriginal: np.ndarray) -> bool:
 
 def FUN_COMPARAR_COLOR(pColor: list, pTipoComparacion: int, pValorComparacion: int, pVerificarTransparencia: bool) -> bool:
     """
-    Compara los valores de un color en rgba con un valor de comparación dado, según el tipo de comparación.
+    Compara los valores de un color en rgb o rgba con un valor de comparación dado, según el tipo de comparación.
 
     :parametro pColor: Una lista de valores que representan un color en rgba.
     :parametro pTipoComparacion: El tipo de comparación a realizar.
@@ -106,77 +114,21 @@ def FUN_COMPARAR_COLOR(pColor: list, pTipoComparacion: int, pValorComparacion: i
                 lbooResultado &= pColor[lintPosicion] > pValorComparacion
     return lbooResultado
 
-def FUN_OBTENER_COLOR_PROMEDIO(pColoresRGBA: list) -> tuple:
+def FUN_OBTENER_POSICIONES_HOMBROS(pImagen: numpy.ndarray) -> list:
     """
-    Calcula el color promedio de una lista de colores en formato RGBA.
+    Obtiene las posiciones de los hombros de una persona en una imagen.
 
-    :parametro pColoresRGBA: lista de tuplas que representan colores en formato RGBA
-    :return: Una tupla con los valores promedio de los componentes R, G, B y A
+    :parametro pImagen: Imagen de la persona de la cual se obtendrán las posiciones de los hombros.
+    :return: Una lista con las posiciones (x, y) de los hombros izquierdo y derecho. Si no se encuentran, devuelve una lista vacía.
     """
-    lintSumaR = 0
-    lintSumaG = 0
-    lintSumaB = 0
-    lintSumaA = 0
-    for lintPosicionColor in range(len(pColoresRGBA)):
-        r, g, b, a = pColoresRGBA[lintPosicionColor]
-        lintSumaR += r
-        lintSumaG += g
-        lintSumaB += b
-        lintSumaA += a
-    return (round(lintSumaR / len(pColoresRGBA)), 
-            round(lintSumaG / len(pColoresRGBA)), 
-            round(lintSumaB / len(pColoresRGBA)), 
-            round(lintSumaA / len(pColoresRGBA)))
-
-def FUN_OBTENER_POSICIONES_HOMBROS(pImagenOriginal: np.ndarray) -> list:
-
     lmodDetectorPostura = mp.solutions.pose
     lposPostura = lmodDetectorPostura.Pose(static_image_mode=True, min_detection_confidence=0.5)
-    lintAlto, lintAncho, _ = pImagenOriginal.shape
-    lnllResultados = lposPostura.process(cv2.cvtColor(pImagenOriginal, cv2.COLOR_BGR2RGB))
+    lintAlto, lintAncho, _ = pImagen.shape
+    lnllResultados = lposPostura.process(cv2.cvtColor(pImagen, cv2.COLOR_BGR2RGB))
     llisPosiciones = []
-
     if lnllResultados.pose_landmarks:
         lnolHombroIzquierdo = lnllResultados.pose_landmarks.landmark[12]
         lnolHombroDerecho = lnllResultados.pose_landmarks.landmark[11]
         llisPosiciones.append((int(lnolHombroIzquierdo.x * lintAncho), int(lnolHombroIzquierdo.y * lintAlto)))
         llisPosiciones.append((int(lnolHombroDerecho.x * lintAncho), int(lnolHombroDerecho.y * lintAlto)))
-
     return llisPosiciones
-
-def FUN_VERIFICAR_COLOR_TRAJE_HOMBRO(pImagenSinFondo: np.ndarray,pPosicionHombro) -> bool:
-    """
-    Verifica si el color del traje en el hombro izquierdo de una persona coincide con un color predefinido.
-
-    :parametro pImagenSinFondo: Imagen de la persona sin fondo, de la cual se obtendrá el color del hombro izquierdo.
-    :return: True si el color coincide con los valores predefinidos, False en caso contrario.
-    """
-    return FUN_COMPARAR_COLOR(FUN_OBTENER_COLOR_HOMBRO(pImagenSinFondo,pPosicionHombro), -1, 110, False)
-
-def FUN_OBTENER_COLOR_HOMBRO(pImagenSinFondo: np.ndarray,pPosicionHombro) -> tuple:
-    """
-    Obtiene el color promedio del hombro izquierdo de una persona en una imagen sin fondo.
-
-    :parametro pImagenSinFondo: Imagen de la persona sin fondo, de la cual se obtendrá el color promedio del hombro izquierdo.
-    :return: Una tupla que representa el color promedio del hombro izquierdo.
-    """
-    llisColoresHombroIzquierdo = FUN_OBTENER_COLORES_HOMBRO(pImagenSinFondo,pPosicionHombro)
-    ltupColorPromedio = FUN_OBTENER_COLOR_PROMEDIO(llisColoresHombroIzquierdo)
-    return ltupColorPromedio
-
-def FUN_OBTENER_COLORES_HOMBRO(pImagenSinFondo: np.ndarray,ltupPosicionHombro) -> list:
-    """
-    Obtiene una lista de colores del hombro izquierdo de una persona en una imagen sin fondo.
-
-    :parametro pImagenSinFondo: Imagen de la persona sin fondo, de la cual se extraerán los colores del hombro izquierdo.
-    :return: Una lista de tuplas que representan los colores de los pixeles en el área del hombro izquierdo.
-    """
-    llisPixelesPiel = []
-
-    lintDimensionesCuadradoPixeles = 10
-
-    for lintPosicionFila in range(ltupPosicionHombro[1], ltupPosicionHombro[1] + lintDimensionesCuadradoPixeles):
-        for lintPosicionColumna in range(ltupPosicionHombro[0], ltupPosicionHombro[0] + lintDimensionesCuadradoPixeles):
-            llisPixelesPiel.append(pImagenSinFondo[lintPosicionFila,lintPosicionColumna])
-    
-    return llisPixelesPiel
