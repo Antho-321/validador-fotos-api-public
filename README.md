@@ -44,3 +44,7 @@ Para instalar dotenv
 ~~~
 pip install python-dotenv
 ~~~
+Instalar requerimientos generales
+~~~
+pip install -r requirements.txt
+~~~
