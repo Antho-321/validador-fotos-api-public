@@ -1,6 +1,6 @@
-#Librerías necesarias para la instalación
-##Instalación de paquetes de sistema (Para Ubuntu Server 22.04)
-###Actualización de sistema
+# Librerías necesarias para la instalación
+## Instalación de paquetes de sistema (Para Ubuntu Server 22.04)
+### Actualización de sistema
 ~~~
 sudo apt update
 sudo apt upgrade
@@ -19,7 +19,7 @@ Instalación openCV
 sudo apt install python3-opencv
 ~~~
 
-###Instalación de librerías
+### Instalación de librerías
 Para actualizar pip
 ~~~
 python -m pip install --upgrade pip
