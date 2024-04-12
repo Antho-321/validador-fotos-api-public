@@ -22,7 +22,7 @@ sudo apt install python3-opencv
 ### Instalación de librerías
 Para actualizar pip
 ~~~
-python -m pip install --upgrade pip
+python3 -m pip install --upgrade pip
 ~~~
 Para instalar dlib
 ~~~
@@ -44,6 +44,9 @@ Para instalar dotenv
 ~~~
 pip install python-dotenv
 ~~~
+
+
+Para instalar las demas dependecias ejectuar el siguiente comando en la carpeta donde se encuentre el repositorio.
 Instalar requerimientos generales
 ~~~
 pip install -r requirements.txt
