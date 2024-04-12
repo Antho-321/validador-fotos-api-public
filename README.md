@@ -44,6 +44,10 @@ Para instalar dotenv
 ~~~
 pip install python-dotenv
 ~~~
+Azure API
+~~~
+pip install azure-cognitiveservices-vision-computervision
+~~~
 
 
 Para instalar las demas dependecias ejectuar el siguiente comando en la carpeta donde se encuentre el repositorio.
