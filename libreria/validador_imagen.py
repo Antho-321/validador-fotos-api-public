@@ -8,7 +8,7 @@ from libreria.validadores.metadatos import FUN_VALIDAR_METADATOS
 from libreria.validadores.fondo import FUN_VALIDAR_FONDO
 from libreria.validadores.postura import FUN_VALIDAR_POSTURA_CUERPO
 from libreria.validadores.postura_microsoft import FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT
-
+from libreria.validadores.color_vestimenta import FUN_VALIDAR_COLOR_VESTIMENTA
 
 from libreria.autenticadores.rostro import FUN_AUTENTICAR_ROSTRO, FUN_VALIDAR_ROSTRO
 
@@ -57,14 +57,20 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         if lValidacionRostro['valido'] == str(False):
             return lResultadoValidaciones
         
-        #Validaciones de postura
+        #Validaciones de postura y vestimenta
+        lValidacionColorVestimenta= {
+            "valido": str(True),
+        }
         if pEtnia.lower() == "mestizo":
-            lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO(lImagenNPArray)
+            lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
+            lValidacionColorVestimenta = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
         else:
             lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
 
+        lResultadoValidaciones['color_vestimenta'] = lValidacionColorVestimenta
         lResultadoValidaciones['postura'] = lValidacionPostura
-        if lValidacionPostura['valido'] == str(False):
+
+        if (lValidacionPostura['valido'] and lValidacionColorVestimenta['valido']) == str(False):
             return lResultadoValidaciones
 
         lResultadoValidaciones['valido'] = str("True")
@@ -72,5 +78,4 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
     except Exception as e:
         return {
             "error": "Error al procesar la imagen",
-            "a": str(e)
         } 
