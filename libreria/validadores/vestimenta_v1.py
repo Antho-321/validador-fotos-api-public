@@ -18,6 +18,10 @@ def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
         lbooColorValidoHombroIzquierdo = FUN_COMPARAR_COLOR(FUN_OBTENER_COLOR_PROMEDIO(llisColoresHombroIzquierdo), -1, 110, False)
         lbooColorValidoHombroDerecho = FUN_COMPARAR_COLOR(FUN_OBTENER_COLOR_PROMEDIO(llisColoresHombroDerecho), -1, 110, False)
 
+        print(f"POSICION HOMBROS: {llisPosicionesHombros}")
+        print(f"COLOR IZQUIERDO: {FUN_OBTENER_COLOR_PROMEDIO(llisColoresHombroIzquierdo)}")
+        print(f"COLOR DERECHO: {FUN_OBTENER_COLOR_PROMEDIO(llisColoresHombroDerecho)}")
+
         if not lbooColorValidoHombroIzquierdo or not lbooColorValidoHombroDerecho:
             return {
                 'observaciones': "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros",
@@ -112,5 +116,5 @@ def FUN_OBTENER_COLOR_PROMEDIO(pColoresRGB: list) -> tuple:
             round(lintSumaG / len(pColoresRGB)), 
             round(lintSumaB / len(pColoresRGB)))
 
-ruta_imagen='validated_color/1754112967.jpg'
+ruta_imagen='validated_color/1754232070.jpg'
 print(FUN_VALIDAR_COLOR_VESTIMENTA(cv2.imread(ruta_imagen)))

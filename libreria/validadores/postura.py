@@ -17,7 +17,7 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagen: numpy.ndarray) -> bool:
         llisPosicionesHombros = FUN_OBTENER_POSICIONES_HOMBROS(pImagen)
         ltupPosicionHombroIzquierdo = llisPosicionesHombros[0]
         ltupPosicionHombroDerecho = llisPosicionesHombros[1]
-        lbooInclinacionValida=abs(ltupPosicionHombroIzquierdo[1]-ltupPosicionHombroDerecho[1])==15
+        lbooInclinacionValida=abs(ltupPosicionHombroIzquierdo[1]-ltupPosicionHombroDerecho[1])<=15
         if not lbooInclinacionValida:
             return {
                 'observaciones': "Asegúrese de que su cuerpo esté recto",

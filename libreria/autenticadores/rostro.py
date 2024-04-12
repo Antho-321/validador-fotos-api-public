@@ -178,3 +178,6 @@ def FUN_VALIDAR_PORCENTAJE_ROSTRO(pPorcentaje:int):
 #     """
 #     pPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
 #     return pPorcentaje > 50
+
+# ruta_imagen='validated_color/0106174238.jpg'
+# print(FUN_AUTENTICAR_ROSTRO(cv2.imread(ruta_imagen),'0106174238'))
