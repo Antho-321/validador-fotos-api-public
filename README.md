@@ -55,3 +55,8 @@ Instalar requerimientos generales
 ~~~
 pip install -r requirements.txt
 ~~~
+
+Agregar al path las librerías
+~~~
+export PATH="$HOME/.local/bin:$PATH"
+~~~
