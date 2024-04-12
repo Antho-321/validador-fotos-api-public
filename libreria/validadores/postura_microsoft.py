@@ -65,8 +65,6 @@ def FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal: np.ndarray) -> np.ndarray:
 
     img_decodificada = cv2.imdecode(arreglo_img, cv2.IMREAD_UNCHANGED)
 
-    print(f"IMAGEN: {img_decodificada}")
-
     return img_decodificada
 
 def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagenSinFondo: np.ndarray) -> int:
