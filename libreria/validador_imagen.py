@@ -48,10 +48,12 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
             lValidacionRostro = FUN_VALIDAR_ROSTRO(lImagenNPArray)
             lResultadoValidaciones['rostro'] = lValidacionRostro
 
-        lValidacionPostura = {'valido': str(False)}
         if pEtnia.lower() == "mestizo":
             lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO(lImagenNPArray)
-            lResultadoValidaciones['postura'] = lValidacionPostura
+        else:
+            lValidacionPostura = {'valido': str(True)}
+
+        lResultadoValidaciones['postura'] = lValidacionPostura
         
         lResultadoValidaciones['valido'] = FUN_VALIDAR_RESULTADOS(lValidacionMetadatos, lValidacionFondo, lValidacionRostro, lValidacionPostura)
 
