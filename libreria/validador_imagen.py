@@ -8,6 +8,7 @@ from libreria.validadores.metadatos import FUN_VALIDAR_METADATOS
 from libreria.validadores.fondo import FUN_VALIDAR_FONDO
 from libreria.validadores.postura import FUN_VALIDAR_POSTURA_CUERPO
 
+
 from libreria.autenticadores.rostro import FUN_AUTENTICAR_ROSTRO, FUN_VALIDAR_ROSTRO
 
 

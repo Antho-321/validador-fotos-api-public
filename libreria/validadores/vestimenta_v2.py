@@ -149,7 +149,6 @@ def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
 
         lbooColorValidoHombroDerecho= FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroDerecho)>=4
         lbooColorValidoHombroIzquierdo= FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroIzquierdo)>=4
-        # return lbooColorValidoHombroDerecho and lbooColorValidoHombroIzquierdo
         if not lbooColorValidoHombroIzquierdo or not lbooColorValidoHombroDerecho:
             return {
                 'observaciones': "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros",
@@ -163,6 +162,8 @@ def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
             'error': "Error al VALIDAR la vestimenta en la imagen",
             'valido': str(False)
         }
+
+
 
 # ruta_imagen='validated_color/1754232070.jpg'
 # pImagen=cv2.imread(ruta_imagen)
