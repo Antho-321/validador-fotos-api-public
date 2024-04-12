@@ -79,8 +79,8 @@ def FUN_VALIDAR_METADATOS_INDIVIDUAL(pdicObservaciones:dict, pdicMetadatos:dict)
     lintAlto = pdicMetadatos['alto']
     lintPeso = pdicMetadatos['peso']
 
-    if len(lstrNombre) != 10 and not lstrNombre.isdigit():
-        pdicObservaciones['errorNombre'] = "El nombre debe ser de 10 digitos"
+    # if len(lstrNombre) != 10 and not lstrNombre.isdigit():
+    #     pdicObservaciones['errorNombre'] = "El nombre debe ser de 10 digitos"
         
     if lstrExtension not in garrExtensinoesImagenAdmitidas:
         pdicObservaciones['errorExtension'] = "La extension no es admitida"
