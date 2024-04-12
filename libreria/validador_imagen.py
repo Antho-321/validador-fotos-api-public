@@ -70,10 +70,11 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         lResultadoValidaciones['color_vestimenta'] = lValidacionColorVestimenta
         lResultadoValidaciones['postura'] = lValidacionPostura
 
-        if (lValidacionPostura['valido'] and lValidacionColorVestimenta['valido']) == str(False):
+
+        if lValidacionPostura['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
             return lResultadoValidaciones
 
-        lResultadoValidaciones['valido'] = str("True")
+        lResultadoValidaciones['valido'] = str(True)
         return lResultadoValidaciones
     except Exception as e:
         return {
