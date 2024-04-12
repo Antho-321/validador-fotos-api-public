@@ -38,11 +38,11 @@ def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
             }
 
         return {
-            'valido_microsoft': str(True)
+            'valido': str(True)
         }
-    except:
+    except Exception as e:
         return {
-            'error': "Error al VALIDAR la postura en la imagen",
+            'error': str(e),
             'valido': str(False)
         }
 
@@ -64,6 +64,8 @@ def FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal: np.ndarray) -> np.ndarray:
     arreglo_img = np.frombuffer(respuesta.content, dtype=np.uint8)
 
     img_decodificada = cv2.imdecode(arreglo_img, cv2.IMREAD_UNCHANGED)
+
+    print(f"IMAGEN: {img_decodificada}")
 
     return img_decodificada
 
