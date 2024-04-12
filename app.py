@@ -29,7 +29,7 @@ def sumar():
     return jsonify({'resultado': res})
 
 @app.route('/suma',methods=['GET'])
-def sumar():
+def suma():
     lNumero1 = request.args.get('num1', type=int)
     lNumero2 = request.args.get('num2', type=int)
 
