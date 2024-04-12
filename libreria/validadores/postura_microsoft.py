@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
+def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
     """
     Valida la postura del cuerpo de una persona presente en una imagen de acuerdo a criterios predefinidos.
 
@@ -38,7 +38,7 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagenOriginal: np.ndarray) -> bool:
             }
 
         return {
-            'valido': str(True)
+            'valido_microsoft': str(True)
         }
     except:
         return {
