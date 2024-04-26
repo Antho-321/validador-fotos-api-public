@@ -61,7 +61,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         lValidacionColorVestimenta= {
             "valido": str(True),
         }
-        if pEtnia.lower() == "mestiza":
+        if pEtnia.lower() == "mestiza" or pEtnia.lower() == "blanca":
             lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
             lValidacionColorVestimenta = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
         else:
