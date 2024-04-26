@@ -34,29 +34,34 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
         lPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
 
         lPorcentajeValido = FUN_VALIDAR_PORCENTAJE_ROSTRO(lPorcentaje)
+        lObservaciones = ""
+
         if not lAutenticacion[0]:
-            return {"error": "La imagen seleccionada no coincide con la foto de la cedula", "valido": str(False)}
+            lObservaciones = "La imagen seleccionada no coincide con la foto de la cedula\n"
+            # return {"error": "La imagen seleccionada no coincide con la foto de la cedula", "valido": str(False)}
         
         if not lPorcentajeValido:
-            return {"error": "El rostro esta muy cerca o muy lejano en la fotografia", "porcentaje": str(lPorcentaje),"valido": str(False)}
+            lObservaciones = "El rostro esta muy cerca o muy lejano en la fotografia"
+            # return {"error": "El rostro esta muy cerca o muy lejano en la fotografia", "porcentaje": str(lPorcentaje),"valido": str(False)}
         
         lValidacionFinal = lAutenticacion and lPorcentajeValido
+
         res = {
             "valido": str(lValidacionFinal),
-            "autenticacion": str(lAutenticacion[0]),
-            "coincidencia": lPrecision,
-            "info-rostro": {
-                "porcentaje": lPorcentaje,
-                "valido": str(lPorcentajeValido)
-            }
+            # "autenticacion": str(lAutenticacion[0]),
+            # "coincidencia": lPrecision,
+            # "info-rostro": {
+            #     "porcentaje": lPorcentaje,
+            #     "valido": str(lPorcentajeValido)
+            # }
         }
 
-        return res
+        return res, lObservaciones
     except Exception as e:
         return {
             'error': "Error al AUTENTICAR el rostro en la imagen",
             "valido": str(False),
-            'a': str(e)
+            # 'a': str(e)
         }
 
 def FUN_VALIDAR_ROSTRO(pImagen:cv2):
@@ -70,12 +75,16 @@ def FUN_VALIDAR_ROSTRO(pImagen:cv2):
         lPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
         lbooPorcentajeValido = FUN_VALIDAR_PORCENTAJE_ROSTRO(lPorcentaje)
 
-        return {
 
-            'porcentaje': lPorcentaje,
+        lObservaciones = "" 
+
+        if not lbooPorcentajeValido:
+            lObservaciones = "El rostro esta muy cerca o muy lejano en la fotografia"
+
+        return {
+            # 'porcentaje': lPorcentaje,
             'valido': str(lbooPorcentajeValido)
-            
-        }
+        }, lObservaciones
     except:
         return {
             'error': "Error al VALIDAR el rostro en la imagen",

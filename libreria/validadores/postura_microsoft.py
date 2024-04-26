@@ -21,25 +21,23 @@ def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
         lbooColorCuerpoDerecha = FUN_VALIDAR_COLOR_CUERPO_DERECHA(lcv2ImagenSinFondo)
         lintPosicionYSuperior = FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(lcv2ImagenSinFondo)
         lbooPosicionCabeza = 8 <= lintPosicionYSuperior <= 50
-        if not lbooColorCuerpoIzquierda:
-            return {
-                'observaciones': "Asegurese de que su cuerpo cubra el lado izquierdo de la fotografía",
-                'valido': str(False)
-            }
-        if not lbooColorCuerpoDerecha:
-            return {
-                'observaciones': "Asegurese de que su cuerpo cubra el lado derecho de la fotografía",
-                'valido': str(False)
-            }
-        if not lbooPosicionCabeza:
-            return {
-                'observaciones': "Asegurese de que haya un espacio blanco sobre su cabeza",
-                'valido': str(False)
-            }
+        
+        lObservaciones = ""
 
-        return {
-            'valido': str(True)
-        }
+        if not lbooColorCuerpoIzquierda:
+            lObservaciones = "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía"
+            return {'valido': str(False)}, lObservaciones
+
+        if not lbooColorCuerpoDerecha:
+            lObservaciones = "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía"
+            return {'valido': str(False)}, lObservaciones
+        
+        if not lbooPosicionCabeza:
+            lObservaciones = "Asegúrese de que haya un espacio blanco sobre su cabeza"
+            return {'valido': str(False)}, lObservaciones
+
+        return {'valido': str(True)}, lObservaciones
+
     except Exception as e:
         return {
             'error': str(e),

@@ -34,44 +34,51 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
             'etnia': pEtnia,
             'valido' : str(False)
         }
+
+        lObservaciones = ""
+
         #Validaciones de metadatos
         lValidacionMetadatos = FUN_VALIDAR_METADATOS(lImagenPIL, pArchivo)
-        lResultadoValidaciones['metadatos'] = lValidacionMetadatos
+        lResultadoValidaciones['metadatos'], lObservaciones = lValidacionMetadatos
         if lValidacionMetadatos['valido'] == str(False):
+            lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
         
         #validaciones de fondo
         lValidacionFondo = FUN_VALIDAR_FONDO(lImagenCV)
-        lResultadoValidaciones['fondo'] = lValidacionFondo
+        lResultadoValidaciones['fondo'], lObservaciones = lValidacionFondo
         if lValidacionFondo['valido'] == str(False):
+            lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
         
 
         #Validaciones de rostro
         if pNacionalidad.lower() == "ecuatoriana":
-            lValidacionRostro = FUN_AUTENTICAR_ROSTRO(lImagenNPArray, pCedula)
+            lValidacionRostro, lObservaciones = FUN_AUTENTICAR_ROSTRO(lImagenNPArray, pCedula)
         else:
-            lValidacionRostro = FUN_VALIDAR_ROSTRO(lImagenNPArray)
+            lValidacionRostro, lObservaciones = FUN_VALIDAR_ROSTRO(lImagenNPArray)
         
         lResultadoValidaciones['rostro'] = lValidacionRostro
         if lValidacionRostro['valido'] == str(False):
+            lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
         
         #Validaciones de postura y vestimenta
-        lValidacionColorVestimenta= {
-            "valido": str(True),
-        }
+        lValidacionColorVestimenta= {"valido": str(True),}
+
         if pEtnia.lower() == "mestiza" or pEtnia.lower() == "blanca":
-            lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
-            lValidacionColorVestimenta = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
+            lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
+            lValidacionColorVestimenta, aux = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
+            lObservaciones = lObservaciones+"\n"+aux
         else:
-            lValidacionPostura = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
+            lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
 
         lResultadoValidaciones['color_vestimenta'] = lValidacionColorVestimenta
         lResultadoValidaciones['postura'] = lValidacionPostura
 
 
         if lValidacionPostura['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
+            lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
 
         lResultadoValidaciones['valido'] = str(True)

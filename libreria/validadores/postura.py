@@ -18,30 +18,25 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagen: numpy.ndarray) -> bool:
         ltupPosicionHombroIzquierdo = llisPosicionesHombros[0]
         ltupPosicionHombroDerecho = llisPosicionesHombros[1]
         lbooInclinacionValida=abs(ltupPosicionHombroIzquierdo[1]-ltupPosicionHombroDerecho[1])<=15
-        if not lbooInclinacionValida:
-            return {
-                'observaciones': "Asegúrese de que su cuerpo esté recto",
-                'valido': str(False)
-            }
-        if not lbooColorCuerpoIzquierda:
-            return {
-                'observaciones': "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía",
-                'valido': str(False)
-            }
-        if not lbooColorCuerpoDerecha:
-            return {
-                'observaciones': "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía",
-                'valido': str(False)
-            }
-        if not lbooPosicionCabeza:
-            return {
-                'observaciones': "Asegúrese de que haya un espacio blanco sobre su cabeza",
-                'valido': str(False)
-            }
 
-        return {
-            'valido': str(True)
-        }
+        lObservaciones = ""
+        if not lbooInclinacionValida:
+            lObservaciones = "Asegúrese de que su cuerpo esté recto"
+            return {'valido': str(False)}, lObservaciones
+        
+        if not lbooColorCuerpoIzquierda:
+            lObservaciones = "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía"
+            return {'valido': str(False)}, lObservaciones
+
+        if not lbooColorCuerpoDerecha:
+            lObservaciones = "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía"
+            return {'valido': str(False)}, lObservaciones
+        
+        if not lbooPosicionCabeza:
+            lObservaciones = "Asegúrese de que haya un espacio blanco sobre su cabeza"
+            return {'valido': str(False)}, lObservaciones
+
+        return {'valido': str(True)}, lObservaciones
     except:
         return {
             'error': "Error al VALIDAR la postura en la imagen",

@@ -23,14 +23,15 @@ def FUN_VALIDAR_METADATOS(pImagen: dict, pArchivo: str):
     
     try:
         ldicMetadatos = FUN_OBTENER_METADATOS(pImagen, pArchivo)
-        ldicObservaciones = {}
-        FUN_VALIDAR_METADATOS_INDIVIDUAL(ldicObservaciones, ldicMetadatos)
-        
-        if len(ldicObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
-            ldicMetadatos['valido'] = str(False)
-            ldicMetadatos['observaciones'] = ldicObservaciones
 
-        return ldicMetadatos
+        #Creación de mensaje en caso de no ser válido
+        lObservaciones = FUN_VALIDAR_METADATOS_INDIVIDUAL(ldicMetadatos)
+        
+        if len(lObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
+            ldicMetadatos['valido'] = str(False)
+            
+
+        return ldicMetadatos, lObservaciones
 
     except:
         return {
@@ -83,18 +84,23 @@ def FUN_VALIDAR_METADATOS_INDIVIDUAL(pdicObservaciones:dict, pdicMetadatos:dict)
     #     pdicObservaciones['errorNombre'] = "El nombre debe ser de 10 digitos"
         
     if lstrExtension not in garrExtensinoesImagenAdmitidas:
-        pdicObservaciones['errorExtension'] = "La extension no es admitida"
+        # pdicObservaciones['errorExtension'] = "La extension no es admitida"
+        return "La extension no es admitida"
 
     if lstrFormato not in garrFormatosImagenAdmitidos:
-        pdicObservaciones['errorFormato'] = "El formato no es admitido"
+        # pdicObservaciones['errorFormato'] = "El formato no es admitido"
+        return "El formato no es admitido"
 
     if lintAncho != C_intAnchoMaixmo:
-        pdicObservaciones['errorAncho'] = "El ancho no es admitido"
+        # pdicObservaciones['errorAncho'] = "El ancho no es admitido"
+        return "El ancho no es admitido"
 
     if lintAlto != C_intAltoMaximo:
-        pdicObservaciones['errorAlto'] = "El alto no es admitido"
+        # pdicObservaciones['errorAlto'] = "El alto no es admitido"
+        return "El alto no es admitido"
 
     if lintPeso > C_intPesoMaximo:
-        pdicObservaciones['errorPeso'] = "El peso no es admitido"
+        # pdicObservaciones['errorPeso'] = "El peso no es admitido"
+        return "El peso no es admitido"
 
-    
+    return ""
