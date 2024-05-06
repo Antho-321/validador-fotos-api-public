@@ -28,7 +28,7 @@ def FUN_VALIDAR_METADATOS(pImagen: dict, pArchivo: str):
         lObservaciones = FUN_VALIDAR_METADATOS_INDIVIDUAL(ldicMetadatos)
         
         if len(lObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
-            ldicMetadatos['valido'] = False
+            ldicMetadatos['valido'] = str(False)
             
         return ldicMetadatos, lObservaciones
 

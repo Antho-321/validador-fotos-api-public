@@ -41,7 +41,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         lValidacionMetadatos = FUN_VALIDAR_METADATOS(lImagenPIL, pArchivo)
         lResultadoValidaciones['metadatos'], lObservaciones = lValidacionMetadatos
 
-
+        print(lValidacionMetadatos[0]['valido'])
         if lValidacionMetadatos[0]['valido'] == str(False):
             lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
