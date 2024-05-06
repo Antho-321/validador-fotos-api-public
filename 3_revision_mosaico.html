@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <!-- Include SQL.js from a CDN -->
+
 </head>
 
 <body>
@@ -10,22 +10,21 @@
 
     <!-- Your JavaScript code that uses SQL.js goes here -->
     <script>
-        var db = new SQL.Database();
-        window.addEventListener('load', function () {
-            let cedulas = document.getElementsByClassName("a-CardView-title ");
-            for (let index = 0; index < cedulas.length; index++) {
-                console.log(cedulas[index].innerText);
+        const sql = require('mssql');
+
+        async function queryDatabase() {
+            try {
+                await sql.connect('Server=localhost,1433;Database=database;User Id=username;Password=password;Encrypt=true');
+                const result = await sql.query`select * from mytable where id = ${value}`;
+                console.dir(result);
+            } catch (err) {
+                // ... error checks
             }
-        });
-        var stmt = db.prepare("SELECT ID FROM IMAGES WHERE CEDULA = ?");
-        stmt.bind(['0402035679']);
-        while (stmt.step()) {
-            var row = stmt.getAsObject();
-            console.log(row.ID); // The ID you are looking for
         }
-        
+
+        queryDatabase();
+
     </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.6.1/sql-wasm.js"></script>
 </body>
 
 </html>
