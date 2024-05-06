@@ -28,14 +28,13 @@ def FUN_VALIDAR_METADATOS(pImagen: dict, pArchivo: str):
         lObservaciones = FUN_VALIDAR_METADATOS_INDIVIDUAL(ldicMetadatos)
         
         if len(lObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
-            ldicMetadatos['valido'] = str(False)
+            ldicMetadatos['valido'] = False
             
-
         return ldicMetadatos, lObservaciones
 
     except:
         return {
-            'error': "Error al VALIDAR los metadatos de la imagen",
+            "error": "Error al VALIDAR los metadatos de la imagen",
             "valido": str(False)
         }
 
@@ -72,7 +71,7 @@ def FUN_OBTENER_METADATOS(pImagen: Image, pArchivo:FileStorage):
             "valido": str(False)
         }
 
-def FUN_VALIDAR_METADATOS_INDIVIDUAL(pdicObservaciones:dict, pdicMetadatos:dict):
+def FUN_VALIDAR_METADATOS_INDIVIDUAL(pdicMetadatos:dict):
     lstrNombre = pdicMetadatos['nombre']
     lstrExtension = pdicMetadatos['extension']
     lstrFormato = pdicMetadatos['formato']

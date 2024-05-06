@@ -134,6 +134,7 @@ def getHome():
 def goHome():
     return redirect('/home')
 if __name__ == '__main__':
-    context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
-    context.load_cert_chain(certfile='utn_edu_ec.crt', keyfile='clave.key')
-    app.run(ssl_context=context, host='0.0.0.0', port=5001, debug=True)
+    # context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+    # context.load_cert_chain(certfile='utn_edu_ec.crt', keyfile='clave.key')
+    # app.run(ssl_context=context, host='0.0.0.0', port=5001, debug=True)
+    app.run(debug=True, port=4000)

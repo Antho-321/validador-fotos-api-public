@@ -40,14 +40,16 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         #Validaciones de metadatos
         lValidacionMetadatos = FUN_VALIDAR_METADATOS(lImagenPIL, pArchivo)
         lResultadoValidaciones['metadatos'], lObservaciones = lValidacionMetadatos
-        if lValidacionMetadatos['valido'] == str(False):
+
+
+        if lValidacionMetadatos[0]['valido'] == str(False):
             lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
         
         #validaciones de fondo
         lValidacionFondo = FUN_VALIDAR_FONDO(lImagenCV)
         lResultadoValidaciones['fondo'], lObservaciones = lValidacionFondo
-        if lValidacionFondo['valido'] == str(False):
+        if lValidacionFondo[0]['valido'] == str(False):
             lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
         
@@ -84,6 +86,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         lResultadoValidaciones['valido'] = str(True)
         return lResultadoValidaciones
     except Exception as e:
+        print(e,"asssssasas")
         return {
             "error": "Error al procesar la imagen",
         } 
