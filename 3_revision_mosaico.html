@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Include SQL.js from a CDN -->
+</head>
+
+<body>
+    <!-- Your HTML content goes here -->
+
+    <!-- Your JavaScript code that uses SQL.js goes here -->
+    <script>
+        var db = new SQL.Database();
+        window.addEventListener('load', function () {
+            let cedulas = document.getElementsByClassName("a-CardView-title ");
+            for (let index = 0; index < cedulas.length; index++) {
+                console.log(cedulas[index].innerText);
+            }
+        });
+        var stmt = db.prepare("SELECT ID FROM IMAGES WHERE CEDULA = ?");
+        stmt.bind(['0402035679']);
+        while (stmt.step()) {
+            var row = stmt.getAsObject();
+            console.log(row.ID); // The ID you are looking for
+        }
+        
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.6.1/sql-wasm.js"></script>
+</body>
+
+</html>
