@@ -86,7 +86,6 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         lResultadoValidaciones['valido'] = str(True)
         return lResultadoValidaciones
     except Exception as e:
-        print(e,"asssssasas")
         return {
             "error": "Error al procesar la imagen",
         } 
