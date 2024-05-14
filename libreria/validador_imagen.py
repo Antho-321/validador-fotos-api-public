@@ -40,7 +40,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         #Validaciones de metadatos
         lValidacionMetadatos = FUN_VALIDAR_METADATOS(lImagenPIL, pArchivo)
         lResultadoValidaciones['metadatos'], lObservaciones = lValidacionMetadatos
-        
+
         if lValidacionMetadatos[0]['valido'] == str(False):
             lResultadoValidaciones['observaciones'] = lObservaciones
             return lResultadoValidaciones
@@ -70,7 +70,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         if pEtnia.lower() == "mestiza" or pEtnia.lower() == "blanca":
             lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
             lValidacionColorVestimenta, aux = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
-            lObservaciones = lObservaciones+"\n"+aux
+            lObservaciones = lObservaciones+" "+aux
         else:
             lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
 
