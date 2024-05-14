@@ -20,7 +20,7 @@ def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
         lbooColorCuerpoIzquierda = FUN_VALIDAR_COLOR_CUERPO_IZQUIERDA(lcv2ImagenSinFondo)
         lbooColorCuerpoDerecha = FUN_VALIDAR_COLOR_CUERPO_DERECHA(lcv2ImagenSinFondo)
         lintPosicionYSuperior = FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(lcv2ImagenSinFondo)
-        lbooPosicionCabeza = 8 <= lintPosicionYSuperior <= 50
+        lbooPosicionCabeza = 8 <= lintPosicionYSuperior <= 55
         if not lbooColorCuerpoIzquierda:
             return {
                 'observaciones': "Asegurese de que su cuerpo cubra el lado izquierdo de la fotografía",
@@ -32,10 +32,16 @@ def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
                 'valido': str(False)
             }
         if not lbooPosicionCabeza:
-            return {
-                'observaciones': "Asegurese de que haya un espacio blanco sobre su cabeza",
-                'valido': str(False)
-            }
+            if lintPosicionYSuperior<8:
+                return {
+                    'observaciones': "Asegurese de que el espacio en blanco sobre su cabeza no sea muy pequeño",
+                    'valido': str(False)
+                }
+            else:
+                return {
+                    'observaciones': "Asegurese de que el espacio en blanco sobre su cabeza no sea muy grande",
+                    'valido': str(False)
+                }
 
         return {
             'valido': str(True)
@@ -79,6 +85,7 @@ def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagenSinFondo: np.ndarray) -> int:
     for lintPosicionFila in range(lintFilas):
         for lintPosicionColumna in range(lintColumnas):
             if FUN_VALIDAR_TRANSPARENCIA_DE_COLOR(pImagenSinFondo[lintPosicionFila,lintPosicionColumna]):
+                print(f"FILA: {lintPosicionFila}; COLUMNA: {lintPosicionColumna}")
                 return lintPosicionFila
     return -1
 
