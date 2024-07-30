@@ -23,16 +23,59 @@
     <hr class="border border-danger border-2 opacity-50">
 
     <div class="container">
-        <form class="col-auto" action="/validar-imagen" method="post" enctype="multipart/form-data">
+        <form class="col-auto" id="formulario" enctype="multipart/form-data">
+            <div class="row g-3">
+                <div class="col-sm-7">
+                    <input type="text" class="form-control" placeholder="Cedula" name="cedula" aria-label="Cedula">
+                </div>
+                <div class="col-sm">
+                    <select class="form-select" aria-label="Nationality" name="nacionalidad">
+                        <option selected>Elija la nacionalidad</option>
+                        <option value="ecuatoriana">Ecuatoriana</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="col-sm">
+                    <select class="form-select" aria-label="Ethnicity" name="etnia">
+                        <option selected>Elija la etnia</option>
+                        <option value="mestiza">Mestiza</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
             <div class="mb-3">
                 <label class="form-label" for="imagen">Seleccionar Imágen</label>
                 <input class="form-control" type="file" name="imagen" id="input_imagen" />
             </div>
             <div class="col-12">
-                <button type="submit" class="btn btn-primary">Sign in</button>
-              </div>
+                <button type="button" onclick="enviarFormulario()" class="btn btn-primary">Enviar</button>
+            </div>
         </form>
+        <pre class="order border-danger overflow-auto" id="respuesta"></pre>
     </div>
+
+    <script>
+        function enviarFormulario() {
+            var formulario = document.getElementById('formulario');
+            var formData = new FormData(formulario);
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === XMLHttpRequest.DONE) {
+                    if (xhr.status === 200) {
+                        var respuesta = JSON.parse(xhr.responseText);
+                        var jsonFormatted = JSON.stringify(respuesta, null, 2);
+                        document.getElementById('respuesta').innerText = jsonFormatted;
+                    } else {
+                        console.error('Error al enviar el formulario');
+                    }
+                }
+            };
+            xhr.open('POST', '/validar-imagen', true);
+            xhr.send(formData);
+        }
+
+    </script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 </body>
 
