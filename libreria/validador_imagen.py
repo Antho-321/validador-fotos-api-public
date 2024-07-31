@@ -65,7 +65,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
     
     lResultadoValidaciones['rostro'] = lValidacionRostro
 
-    print(lValidacionRostro)
+    # print(lValidacionRostro)
     if lValidacionRostro['valido'] == str(False):
         lstrValidaciones += lObservaciones
         # return lResultadoValidaciones
@@ -76,23 +76,25 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
     if pEtnia.lower() == "mestiza" or pEtnia.lower() == "blanca":
         lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
         lValidacionColorVestimenta, aux = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
-        lObservaciones = lObservaciones+" "+aux
+        lObservaciones = lObservaciones+aux
     else:
         lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
 
     lResultadoValidaciones['color_vestimenta'] = lValidacionColorVestimenta
     lResultadoValidaciones['postura'] = lValidacionPostura
-
+    
     if lValidacionPostura['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
         lstrValidaciones += lObservaciones
         # return lResultadoValidaciones
 
-    if len(lObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
+    if len(lObservaciones) > 5: #Validamos si la imagen tiene errores u observaciones
         lbooResultadoFinal = False
 
     # print(lstrValidaciones)
-    # print(lResultadoValidaciones)
     lResultadoValidaciones['observaciones'] = lstrValidaciones
+
+    lResultadoValidaciones['observaciones'] = lResultadoValidaciones['observaciones'].replace("\n", "; ")
+    print(lResultadoValidaciones['observaciones'])
     lResultadoValidaciones['valido'] = str(lbooResultadoFinal)
     return lResultadoValidaciones
 
