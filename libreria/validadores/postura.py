@@ -37,9 +37,11 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagen: numpy.ndarray) -> bool:
             # return {'valido': str(False)}, lObservaciones
         
         if not lbooPosicionCabeza:
-            lObservaciones += "Asegúrese de que el espacio en blanco sobre su cabeza no sea muy peqeño o muy grande\n"
+            if lintPosicionYSuperior < 8:
+                lObservaciones += "Asegúrese de que el espacio en blanco sobre su cabeza no sea muy pequeño\n"
+            else:
+                lObservaciones += "Asegúrese de que el espacio en blanco sobre su cabeza no sea muy grande\n"
             lbooPosturaValida = False
-            # return {'valido': str(False)}, lObservaciones
 
         return {'valido': str(lbooPosturaValida)}, lObservaciones
     except Exception as e:

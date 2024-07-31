@@ -84,23 +84,18 @@ def FUN_VALIDAR_METADATOS_INDIVIDUAL(pdicMetadatos:dict):
     
     lstrMenasajeMetadatos = ""
     if lstrExtension not in garrExtensinoesImagenAdmitidas:
-        # pdicObservaciones['errorExtension'] = "La extension no es admitida"
-        lstrMenasajeMetadatos += "La extension no es admitida\n"
+        lstrMenasajeMetadatos += "La extensión no es admitida. (Admitidas " + str(garrExtensinoesImagenAdmitidas) + ")\n"
 
     if lstrFormato not in garrFormatosImagenAdmitidos:
-        # pdicObservaciones['errorFormato'] = "El formato no es admitido"
-        lstrMenasajeMetadatos += "El formato no es admitido\n"
+        lstrMenasajeMetadatos += "El formato no es admitido. (Admitidos " + str(garrFormatosImagenAdmitidos) + ")\n"
 
     if lintAncho != C_intAnchoMaixmo:
-        # pdicObservaciones['errorAncho'] = "El ancho no es admitido"
-        lstrMenasajeMetadatos += "El ancho no es admitido\n"
+        lstrMenasajeMetadatos += "El ancho no es admitido. (Admitido " + str(C_intAnchoMaixmo) + ")\n"
 
     if lintAlto != C_intAltoMaximo:
-        # pdicObservaciones['errorAlto'] = "El alto no es admitido"
-        lstrMenasajeMetadatos += "El alto no es admitido\n"
+        lstrMenasajeMetadatos += "El alto no es admitido. (Admitido " + str(C_intAltoMaximo) + ")\n"
 
     if lintPeso > C_intPesoMaximo:
-        # pdicObservaciones['errorPeso'] = "El peso no es admitido"
-        lstrMenasajeMetadatos += "El peso no es admitido\n"
+        lstrMenasajeMetadatos += "El peso no es admitido. (Admitido " + str(C_intPesoMaximo) + ")\n"
 
     return lstrMenasajeMetadatos

@@ -38,9 +38,9 @@ def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
         if not lbooPosicionCabeza:
             lbooPosturaValida = False
             if lintPosicionYSuperior < 8:
-                lObservaciones += "Asegurese de que el espacio en blanco sobre su cabeza no sea muy pequeño\n"
+                lObservaciones += "Asegúrese de que el espacio en blanco sobre su cabeza no sea muy pequeño\n"
             else:
-                lObservaciones += "Asegurese de que el espacio en blanco sobre su cabeza no sea muy grande\n"
+                lObservaciones += "Asegúrese de que el espacio en blanco sobre su cabeza no sea muy grande\n"
                 
         lbooPosturaValida = str(lbooPosturaValida)
         return {'valido': lbooPosturaValida}, lObservaciones

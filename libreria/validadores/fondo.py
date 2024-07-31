@@ -34,7 +34,7 @@ def FUN_VALIDAR_FONDO(pImagen:cv2):
         #Creación de mensaje en caso de no ser válido
         lObservaciones = ""
         if ljsonDatosFondo["valido"] == "False":
-            lObservaciones = "Asegurese que el fondo sea blanco nítido, no tenga sombras y que usted no se encuentre lejos de la cámara.\n"
+            lObservaciones = "Asegúrese que el fondo sea blanco (nítido), no tenga sombras y que usted no se encuentre lejos de la cámara..\n"
 
         return ljsonDatosFondo, lObservaciones
     except:

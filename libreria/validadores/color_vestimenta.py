@@ -36,7 +36,7 @@ def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
 
         if not lbooColorValidoHombroIzquierdo or not lbooColorValidoHombroDerecho:
             lbooColorVestimentaBalido = False 
-            lObservaciones = "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros\n"
+            lObservaciones = "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros.\n"
         
         return {'valido': str(lbooColorVestimentaBalido)}, lObservaciones
 

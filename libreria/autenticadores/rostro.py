@@ -19,6 +19,8 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
     :return: un diccionario con el resultado de la autenticación
     """
     try:
+        print(pCedula)
+        
         lRostroCodificado = FUN_CODIFICAR_ROSTROS(pImagen)
         if FUN_VALIDAR_NUMERO_DE_ROSTROS(lRostroCodificado):
             return {'error': "Error al DETECTAR el rostro en la imagen", "valido": str(False)}
@@ -37,23 +39,17 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
         lObservaciones = ""
 
         if not lAutenticacion[0]:
-            lObservaciones = "La imagen seleccionada no coincide con la foto de la cedula\n"
+            lObservaciones += "La imagen seleccionada no coincide con la foto de la cedula, conincidencia del: " + str(lPrecision) + "\n"
             # return {"error": "La imagen seleccionada no coincide con la foto de la cedula", "valido": str(False)}
         
         if not lPorcentajeValido:
-            lObservaciones = "El rostro esta muy cerca o muy lejano en la fotografia\n"
-            # return {"error": "El rostro esta muy cerca o muy lejano en la fotografia", "porcentaje": str(lPorcentaje),"valido": str(False)}
-        # print(lObservaciones)
-        lValidacionFinal = lAutenticacion and lPorcentajeValido
+            lObservaciones += "El rostro esta muy cerca o muy lejano en la fotografia\n"
+            # return {"error": "El rostro esta muy cerca o muy lejano en la fotografia", "porcentaje de rostro": str(lPorcentaje),"valido": str(False)}
+
+        lValidacionFinal = lAutenticacion[0] and lPorcentajeValido
 
         res = {
             "valido": str(lValidacionFinal),
-            # "autenticacion": str(lAutenticacion[0]),
-            # "coincidencia": lPrecision,
-            # "info-rostro": {
-            #     "porcentaje": lPorcentaje,
-            #     "valido": str(lPorcentajeValido)
-            # }
         }
 
         return res, lObservaciones
@@ -83,7 +79,6 @@ def FUN_VALIDAR_ROSTRO(pImagen:cv2):
             lObservaciones = "El rostro esta muy cerca o muy lejano en la fotografia\n"
 
         return {
-            # 'porcentaje': lPorcentaje,
             'valido': str(lbooPorcentajeValido)
         }, lObservaciones
     except:
