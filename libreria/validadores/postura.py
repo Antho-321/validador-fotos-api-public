@@ -20,28 +20,33 @@ def FUN_VALIDAR_POSTURA_CUERPO(pImagen: numpy.ndarray) -> bool:
         lbooInclinacionValida=abs(ltupPosicionHombroIzquierdo[1]-ltupPosicionHombroDerecho[1])<=15
 
         lObservaciones = ""
+        lbooPosturaValida = True
         if not lbooInclinacionValida:
-            lObservaciones = "Asegúrese de que su cuerpo esté recto"
-            return {'valido': str(False)}, lObservaciones
+            lObservaciones += "Asegúrese de que su cuerpo esté recto\n"
+            lbooPosturaValida = False
+            # return {'valido': str(False)}, lObservaciones
         
         if not lbooColorCuerpoIzquierda:
-            lObservaciones = "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía"
-            return {'valido': str(False)}, lObservaciones
+            lObservaciones += "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía\n"
+            lbooPosturaValida = False
+            # return {'valido': str(False)}, lObservaciones
 
         if not lbooColorCuerpoDerecha:
-            lObservaciones = "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía"
-            return {'valido': str(False)}, lObservaciones
+            lObservaciones += "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía\n"
+            lbooPosturaValida = False
+            # return {'valido': str(False)}, lObservaciones
         
         if not lbooPosicionCabeza:
-            lObservaciones = "Asegúrese de que haya un espacio blanco sobre su cabeza"
-            return {'valido': str(False)}, lObservaciones
+            lObservaciones += "Asegúrese de que el espacio en blanco sobre su cabeza no sea muy peqeño o muy grande\n"
+            lbooPosturaValida = False
+            # return {'valido': str(False)}, lObservaciones
 
-        return {'valido': str(True)}, lObservaciones
-    except:
+        return {'valido': str(lbooPosturaValida)}, lObservaciones
+    except Exception as e:
         return {
-            'error': "Error al VALIDAR la postura en la imagen",
+            'error': "Error al VALIDAR la postura en la imagen"+str(e),
             'valido': str(False)
-        }
+        }, "Error al VALIDAR la postura en la imagen NORMAL"
 
 def FUN_OBTENER_POSICION_Y_CUERPO_SUPERIOR(pImagen: numpy.ndarray) -> int:
     """

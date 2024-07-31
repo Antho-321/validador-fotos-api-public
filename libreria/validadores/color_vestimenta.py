@@ -31,16 +31,19 @@ def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
         lbooColorValidoHombroIzquierdo= FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroIzquierdo)>=4
 
         lObservaciones = ""
+        lbooColorVestimentaBalido = True 
+
         if not lbooColorValidoHombroIzquierdo or not lbooColorValidoHombroDerecho:
-            lObservaciones = "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros"
-            return {'valido': str(False)}, lObservaciones
-        else: 
-            return {'valido': str(True)}, lObservaciones
+            lbooColorVestimentaBalido = False 
+            lObservaciones = "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros\n"
+        
+        return {'valido': str(lbooColorVestimentaBalido)}, lObservaciones
+
     except:
         return {
             'error': "Error al VALIDAR el color de la vestimenta en la imagen",
             'valido': str(False)
-        }
+        }, "Error en la validación de la vestimenta"
 
 def FUN_COMPARAR_COLOR(pColor: list, pTipoComparacion: int, pValorComparacion: int, pVerificarTransparencia: bool) -> bool:
     """

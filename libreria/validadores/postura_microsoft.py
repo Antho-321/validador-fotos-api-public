@@ -23,30 +23,34 @@ def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
         lbooPosicionCabeza = 8 <= lintPosicionYSuperior <= 55
         
         lObservaciones = ""
-
+        lbooPosturaValida = True
+        
         if not lbooColorCuerpoIzquierda:
-            lObservaciones = "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía"
-            return {'valido': str(False)}, lObservaciones
+            lObservaciones += "Asegúrese de que su cuerpo cubra el lado izquierdo de la fotografía\n"
+            lbooPosturaValida = False
+            # return {'valido': str(False)}, lObservaciones
 
         if not lbooColorCuerpoDerecha:
-            lObservaciones = "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía"
-            return {'valido': str(False)}, lObservaciones
+            lObservaciones += "Asegúrese de que su cuerpo cubra el lado derecho de la fotografía\n"
+            lbooPosturaValida = False
+            # return {'valido': str(False)}, lObservaciones
         
         if not lbooPosicionCabeza:
-
-            if lintPosicionYSuperior<8:
-                lObservaciones = "Asegurese de que el espacio en blanco sobre su cabeza no sea muy pequeño"
+            lbooPosturaValida = False
+            if lintPosicionYSuperior < 8:
+                lObservaciones += "Asegurese de que el espacio en blanco sobre su cabeza no sea muy pequeño\n"
             else:
-                Observaciones = "Asegurese de que el espacio en blanco sobre su cabeza no sea muy grande"
+                lObservaciones += "Asegurese de que el espacio en blanco sobre su cabeza no sea muy grande\n"
                 
-            return {'valido': str(False)}, lObservaciones
-
-        return {'valido': str(True)}, lObservaciones
+            # return {'valido': str(False)}, lObservaciones
+        print(lObservaciones)
+        lbooPosturaValida = str(lbooPosturaValida)
+        return {'valido': lbooPosturaValida}, lObservaciones
 
     except Exception as e:
         return {
             'valido': str(False)
-        }
+        }, "Error en valdiar postura MCRSFT"
 
 def FUN_OBTENER_IMAGEN_SIN_FONDO(pImagenOriginal: np.ndarray) -> np.ndarray:
     """

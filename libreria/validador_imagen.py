@@ -20,71 +20,83 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
     :parametros pArchivo: FileStorage de Flask, obtenido de un formulario.
     :return: un diccionario con los metadatos y validaciones
     """
-    try:
-        #Transformaciones
-        lImagenNP = np.fromstring(pArchivo.read(), np.uint8) #Tranforma el archivo a formato npArray
-        
-        lImagenCV = cv2.imdecode(lImagenNP, cv2.IMREAD_COLOR) 
-        lImagenPIL = Image.open(io.BytesIO(lImagenNP))
-        lImagenNPArray = np.array(lImagenPIL)
+    # try:
+    # Transformaciones
+    lImagenNP = np.fromstring(pArchivo.read(), np.uint8) #Tranforma el archivo a formato npArray
+    
+    lImagenCV = cv2.imdecode(lImagenNP, cv2.IMREAD_COLOR) 
+    lImagenPIL = Image.open(io.BytesIO(lImagenNP))
+    lImagenNPArray = np.array(lImagenPIL)
 
-        lResultadoValidaciones = {
-            'cedula': pCedula,
-            'nacionalidad': pNacionalidad,
-            'etnia': pEtnia,
-            'valido' : str(False)
-        }
+    lResultadoValidaciones = {
+        'cedula': pCedula,
+        'nacionalidad': pNacionalidad,
+        'etnia': pEtnia,
+        'valido' : str(False)
+    }
 
-        lObservaciones = ""
+    lObservaciones = ""
+    lbooResultadoFinal = True
+    lstrValidaciones = ""
 
-        #Validaciones de metadatos
-        lValidacionMetadatos = FUN_VALIDAR_METADATOS(lImagenPIL, pArchivo)
-        lResultadoValidaciones['metadatos'], lObservaciones = lValidacionMetadatos
+    #Validaciones de metadatos
+    lValidacionMetadatos = FUN_VALIDAR_METADATOS(lImagenPIL, pArchivo)
+    lResultadoValidaciones['metadatos'], lObservaciones = lValidacionMetadatos
 
-        if lValidacionMetadatos[0]['valido'] == str(False):
-            lResultadoValidaciones['observaciones'] = lObservaciones
-            return lResultadoValidaciones
-        
-        #validaciones de fondo
-        lValidacionFondo = FUN_VALIDAR_FONDO(lImagenCV)
-        lResultadoValidaciones['fondo'], lObservaciones = lValidacionFondo
-        if lValidacionFondo[0]['valido'] == str(False):
-            lResultadoValidaciones['observaciones'] = lObservaciones
-            return lResultadoValidaciones
-        
-
-        #Validaciones de rostro
-        if pNacionalidad.lower() == "ecuatoriana":
-            lValidacionRostro, lObservaciones = FUN_AUTENTICAR_ROSTRO(lImagenNPArray, pCedula)
-        else:
-            lValidacionRostro, lObservaciones = FUN_VALIDAR_ROSTRO(lImagenNPArray)
-        
-        lResultadoValidaciones['rostro'] = lValidacionRostro
-        if lValidacionRostro['valido'] == str(False):
-            lResultadoValidaciones['observaciones'] = lObservaciones
-            return lResultadoValidaciones
-        
-        #Validaciones de postura y vestimenta
-        lValidacionColorVestimenta= {"valido": str(True),}
-
-        if pEtnia.lower() == "mestiza" or pEtnia.lower() == "blanca":
-            lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
-            lValidacionColorVestimenta, aux = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
-            lObservaciones = lObservaciones+" "+aux
-        else:
-            lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
-
-        lResultadoValidaciones['color_vestimenta'] = lValidacionColorVestimenta
-        lResultadoValidaciones['postura'] = lValidacionPostura
-
-
-        if lValidacionPostura['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
-            lResultadoValidaciones['observaciones'] = lObservaciones
-            return lResultadoValidaciones
-
-        lResultadoValidaciones['valido'] = str(True)
+    if lValidacionMetadatos[0]['valido'] == str(False):
+        lstrValidaciones += "Errores de archivo digital\n"+lObservaciones
+        lResultadoValidaciones['observaciones'] = lstrValidaciones
+        print(lResultadoValidaciones['observaciones'])
         return lResultadoValidaciones
-    except Exception as e:
-        return {
-            "error": "Error al procesar la imagen",
-        } 
+    
+    #validaciones de fondo
+    lValidacionFondo = FUN_VALIDAR_FONDO(lImagenCV)
+    lResultadoValidaciones['fondo'], lObservaciones = lValidacionFondo
+    if lValidacionFondo[0]['valido'] == str(False):
+        lstrValidaciones += lObservaciones
+        # return lResultadoValidaciones
+    
+
+    #Validaciones de rostro
+    if pNacionalidad.lower() == "ecuatoriana":
+        lValidacionRostro, lObservaciones = FUN_AUTENTICAR_ROSTRO(lImagenNPArray, pCedula)
+    else:
+        lValidacionRostro, lObservaciones = FUN_VALIDAR_ROSTRO(lImagenNPArray)
+    
+    lResultadoValidaciones['rostro'] = lValidacionRostro
+
+    print(lValidacionRostro)
+    if lValidacionRostro['valido'] == str(False):
+        lstrValidaciones += lObservaciones
+        # return lResultadoValidaciones
+    
+    #Validaciones de postura y vestimenta
+    lValidacionColorVestimenta= {"valido": str(True),}
+
+    if pEtnia.lower() == "mestiza" or pEtnia.lower() == "blanca":
+        lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
+        lValidacionColorVestimenta, aux = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
+        lObservaciones = lObservaciones+" "+aux
+    else:
+        lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
+
+    lResultadoValidaciones['color_vestimenta'] = lValidacionColorVestimenta
+    lResultadoValidaciones['postura'] = lValidacionPostura
+
+    if lValidacionPostura['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
+        lstrValidaciones += lObservaciones
+        # return lResultadoValidaciones
+
+    if len(lObservaciones) > 0: #Validamos si la imagen tiene errores u observaciones
+        lbooResultadoFinal = False
+
+    # print(lstrValidaciones)
+    # print(lResultadoValidaciones)
+    lResultadoValidaciones['observaciones'] = lstrValidaciones
+    lResultadoValidaciones['valido'] = str(lbooResultadoFinal)
+    return lResultadoValidaciones
+
+    # except Exception as e:
+    #     return {
+    #         "error": "Error al procesar la imagen: "+str(e)+"\n"+"ERRORGENERAL"
+    # } 
