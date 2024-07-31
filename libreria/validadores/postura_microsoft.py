@@ -42,8 +42,6 @@ def FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(pImagenOriginal: np.ndarray) -> bool:
             else:
                 lObservaciones += "Asegurese de que el espacio en blanco sobre su cabeza no sea muy grande\n"
                 
-            # return {'valido': str(False)}, lObservaciones
-        print(lObservaciones)
         lbooPosturaValida = str(lbooPosturaValida)
         return {'valido': lbooPosturaValida}, lObservaciones
 
