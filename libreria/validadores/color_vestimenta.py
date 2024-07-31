@@ -4,31 +4,32 @@ from sklearn.cluster import KMeans
 from collections import Counter
 import mediapipe as mp
 
+import traceback
+
 def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
+    """
+    Valida si la vestimenta de una persona en una imagen es de color oscuro y cubre los hombros.
+
+    :param pImagen: Imagen de entrada en formato numpy.ndarray.
+    :return: Diccionario con clave 'valido' que contiene un string 'True' o 'False' y una cadena de observaciones.
+    """
     try:
         llisPosicionesHombros = FUN_OBTENER_POSICIONES_HOMBROS(pImagen)
-        lintDimensionesCuadradoPixeles = 20
+        lintColumnasAreaHombros = 20
+        lintAltoImagen = pImagen.shape[0]
 
         ltupPosicionHombroDerecho = llisPosicionesHombros[1]
-        llisColoresHombroDerecho = FUN_OBTENER_COLORES_HOMBRO(pImagen, ltupPosicionHombroDerecho, False,lintDimensionesCuadradoPixeles)
-        lndaImagenAreaHombroDerecho = numpy.zeros((int(lintDimensionesCuadradoPixeles), int(lintDimensionesCuadradoPixeles), 3), dtype=numpy.uint8)
-        for i in range(int(lintDimensionesCuadradoPixeles)):
-            for j in range(int(lintDimensionesCuadradoPixeles)):
-                lndaColorPixelHombroDerecho = llisColoresHombroDerecho[i * int(lintDimensionesCuadradoPixeles) + j] if i * int(lintDimensionesCuadradoPixeles) + j < len(llisColoresHombroDerecho) else [0, 0, 0]
-                lndaImagenAreaHombroDerecho[i, j] = lndaColorPixelHombroDerecho
-        lndaColoresDominantesHombroDerecho=FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroDerecho)
-
         ltupPosicionHombroIzquierdo = llisPosicionesHombros[0]
-        llisColoresHombroIzquierdo = FUN_OBTENER_COLORES_HOMBRO(pImagen, ltupPosicionHombroIzquierdo, True,lintDimensionesCuadradoPixeles)
-        lndaImagenAreaHombroIzquierdo = numpy.zeros((int(lintDimensionesCuadradoPixeles), int(lintDimensionesCuadradoPixeles), 3), dtype=numpy.uint8)
-        for i in range(int(lintDimensionesCuadradoPixeles)):
-            for j in range(int(lintDimensionesCuadradoPixeles)):
-                lndaColorPixelHombroDerecho = llisColoresHombroIzquierdo[i * int(lintDimensionesCuadradoPixeles) + j] if i * int(lintDimensionesCuadradoPixeles) + j < len(llisColoresHombroIzquierdo) else [0, 0, 0]
-                lndaImagenAreaHombroIzquierdo[i, j] = lndaColorPixelHombroDerecho
-        lndaColoresDominantesHombroIzquierdo=FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroIzquierdo)
+        lintPosicionFilaTope = ltupPosicionHombroDerecho[0] - (int(lintColumnasAreaHombros / 2) - 1)
 
-        lbooColorValidoHombroDerecho= FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroDerecho)>=4
-        lbooColorValidoHombroIzquierdo= FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroIzquierdo)>=4
+        lndaImagenAreaHombroDerecho = FUN_PROCESAR_COLORES_HOMBRO(pImagen, ltupPosicionHombroDerecho, False, lintColumnasAreaHombros, lintAltoImagen, lintPosicionFilaTope)
+        lndaImagenAreaHombroIzquierdo = FUN_PROCESAR_COLORES_HOMBRO(pImagen, ltupPosicionHombroIzquierdo, True, lintColumnasAreaHombros, lintAltoImagen, lintPosicionFilaTope)
+
+        lndaColoresDominantesHombroDerecho = FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroDerecho)
+        lndaColoresDominantesHombroIzquierdo = FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroIzquierdo)
+
+        lbooColorValidoHombroDerecho = FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroDerecho) >= 4
+        lbooColorValidoHombroIzquierdo = FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroIzquierdo) >= 4
 
         lObservaciones = ""
         lbooColorVestimentaBalido = True 
@@ -45,6 +46,28 @@ def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
             'valido': str(False)
         }, "Error en la validación de la vestimenta"
 
+def FUN_PROCESAR_COLORES_HOMBRO(pImagen, ltupPosicionHombro, lbooEsIzquierdo, lintColumnasAreaHombros, lintAltoImagen, lintPosicionFilaTope):
+    """
+    Procesa los colores del área alrededor de un hombro en la imagen.
+
+    :param pImagen: Imagen de entrada en formato numpy.ndarray.
+    :param ltupPosicionHombro: Tupla con la posición (x, y) del hombro en la imagen.
+    :param lbooEsIzquierdo: Booleano que indica si el hombro es el izquierdo (True) o el derecho (False).
+    :param lintColumnasAreaHombros: Número de columnas que define el área alrededor del hombro.
+    :param lintAltoImagen: Alto de la imagen.
+    :param lintPosicionFilaTope: Fila superior del área a procesar.
+    :return: Un array numpy con los colores procesados del área del hombro.
+    """
+    llisColoresHombro = FUN_OBTENER_COLORES_HOMBRO(pImagen, ltupPosicionHombro, lbooEsIzquierdo, lintColumnasAreaHombros)
+    lndaImagenAreaHombro = numpy.zeros((int(lintColumnasAreaHombros), int(lintColumnasAreaHombros), 3), dtype=numpy.uint8)
+    
+    for lintPosicionFila in range(min(int(lintAltoImagen - lintPosicionFilaTope), int(lintColumnasAreaHombros))):
+        for lintPosicionColumna in range(int(lintColumnasAreaHombros)):
+            indice = lintPosicionFila * int(lintColumnasAreaHombros) + lintPosicionColumna
+            lndaColorPixelHombro = llisColoresHombro[indice] if indice < len(llisColoresHombro) else [0, 0, 0]
+            lndaImagenAreaHombro[lintPosicionFila, lintPosicionColumna] = lndaColorPixelHombro
+    
+    return lndaImagenAreaHombro
 def FUN_COMPARAR_COLOR(pColor: list, pTipoComparacion: int, pValorComparacion: int, pVerificarTransparencia: bool) -> bool:
     """
     Compara los valores de un color en rgb o rgba con un valor de comparación dado, según el tipo de comparación.
@@ -95,27 +118,42 @@ def FUN_OBTENER_COLORES_DOMINANTES(pImagen:cv2, pintNumeroColores=10):
 
     return lColoresDominantes
 
-def FUN_OBTENER_COLORES_HOMBRO(pImagen: numpy.ndarray, pPosicionHombro: tuple, pHombroIzquierdo: bool,pDimensionesCuadradoPixeles: int) -> list:
+def FUN_OBTENER_COLORES_HOMBRO(pImagen: numpy.ndarray, pPosicionHombro: tuple, pHombroIzquierdo: bool, pAnchoAreaHombro: int) -> list:
     """
     Obtiene los colores de una región del hombro de una persona en una imagen.
-
     :parametro pImagen: Imagen de la persona de la cual se obtendrán los colores del hombro.
     :parametro pPosicionHombro: Tupla que contiene la posición (fila, columna) del hombro en la imagen.
-    :parametro pLadoIzquierdo: Booleano que indica si el hombro a analizar es el izquierdo (True) o el derecho (False).
+    :parametro pHombroIzquierdo: Booleano que indica si el hombro a analizar es el izquierdo (True) o el derecho (False).
+    :parametro pAnchoAreaHombro: Ancho del área alrededor del hombro a analizar.
     :return: Lista de colores (en formato RGB) presentes en la región del hombro especificada.
     """
     lndaImagenRGB = cv2.cvtColor(pImagen, cv2.COLOR_BGR2RGB)
+    lintAltoImagen, lintAnchoImagen = lndaImagenRGB.shape[:2]
     llisColoresHombro = []
-    lfloSumaDimensiones = (pDimensionesCuadradoPixeles-1)/2
 
-    if type(lfloSumaDimensiones)==float:
-        ltupSuma=(int(lfloSumaDimensiones),int(lfloSumaDimensiones+1))
+    lintDivisionAnchoAreaHombro = pAnchoAreaHombro // 2
+
+    # Cálculo de los límites de columna
+    if pHombroIzquierdo:
+        lintColumnaInicio = max(0, pPosicionHombro[1] - (pAnchoAreaHombro - 1))
+        lintColumnaFin = min(lintAnchoImagen, pPosicionHombro[1] + 1)
     else:
-        ltupSuma=(lfloSumaDimensiones,lfloSumaDimensiones)
+        lintColumnaInicio = max(0, pPosicionHombro[1])
+        lintColumnaFin = min(lintAnchoImagen, pPosicionHombro[1] + pAnchoAreaHombro)
 
-    for lintPosicionFila in range(pPosicionHombro[1] - (ltupSuma[1] * 2 - 1) * int(pHombroIzquierdo), pPosicionHombro[1] - (ltupSuma[1] * 2 - 1) * int(pHombroIzquierdo) + pDimensionesCuadradoPixeles):
-        for lintPosicionColumna in range(pPosicionHombro[0] - ltupSuma[0], pPosicionHombro[0] - ltupSuma[0] + pDimensionesCuadradoPixeles):
-            llisColoresHombro.append(lndaImagenRGB[lintPosicionFila, lintPosicionColumna])
+    # Cálculo de los límites de fila
+    lintFilaInicio = max(0, pPosicionHombro[0] - lintDivisionAnchoAreaHombro)
+    lintFilaFin = min(lintAltoImagen, pPosicionHombro[0] + lintDivisionAnchoAreaHombro + 1)
+
+    contador=0
+
+    for lintPosicionColumna in range(lintColumnaInicio, lintColumnaFin):
+        for lintPosicionFila in range(lintFilaInicio, lintFilaFin):
+            if pHombroIzquierdo:
+                llisColoresHombro.append(lndaImagenRGB[lintPosicionColumna, lintPosicionFila].tolist())
+            else:
+                llisColoresHombro.append(lndaImagenRGB[lintPosicionFila, lintPosicionColumna].tolist())
+
     return llisColoresHombro
 
 def FUN_OBTENER_ESQUINA_INFERIOR_DERECHA_AREA(pPosicionHombro: tuple, pHombroIzquierdo: bool) -> list:
@@ -157,7 +195,13 @@ def FUN_OBTENER_POSICIONES_HOMBROS(pImagen: numpy.ndarray) -> list:
         llisPosiciones.append((int(lnolHombroDerecho.x * lintAncho), int(lnolHombroDerecho.y * lintAlto)))
     return llisPosiciones
 
-def FUN_OBTENER_NUMERO_COLORES_OSCUROS(pColores: numpy.ndarray):
+def FUN_OBTENER_NUMERO_COLORES_OSCUROS(pColores: numpy.ndarray) -> int:
+    """
+    Obtiene el número de colores oscuros en un array de colores.
+
+    :param pColores: Array numpy de colores en formato RGB.
+    :return: Número de colores oscuros en el array.
+    """
     lintNumColoresOscuros = 0
     num_rows, _ = pColores.shape
     for i in range(num_rows):

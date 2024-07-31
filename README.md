@@ -1,5 +1,6 @@
 # Librerías necesarias para la instalación
 ## Instalación de paquetes de sistema (Para Ubuntu Server 22.04)
+## Para python 3.10
 ### Actualización de sistema
 ~~~
 sudo apt update
