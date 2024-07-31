@@ -10,10 +10,6 @@ Instalación de CMake (3.22.1)
 ~~~
 sudo apt install cmake
 ~~~
-Instalación de pip (22.0.2)
-~~~
-sudo apt install python3-pip
-~~~
 Instalación openCV
 ~~~
 sudo apt install python3-opencv
