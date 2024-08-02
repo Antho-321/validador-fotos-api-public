@@ -1,4 +1,4 @@
-# Validador de fotos institucionales UTN
+# <span style="color:red">Validador de fotos institucionales UTN</span>
 
 La siguiente guía tiene como finalidad mostrar la instalación y configuración de un servidor para el funcionamiento de la aplicación.
 
@@ -7,16 +7,16 @@ Se debe tener en consideración la versión del software a utilizar, en este cas
 - Python **3.10.12** o **3.10.14**
 
 
-# **Guía de instalación**
-## 1. Paquetes de sistema operativo 
-### 1.1. Actualización de sistema
+# <span style="color:red">Guía de instalación</span>
+## <span style="color:darkorange">1. Paquetes de sistema operativo</span>
+### <span style="color:darkorange">1.1. Actualización de sistema</span>
 - Comando para actualización del sistema operativo
 
     ~~~
     sudo apt update && sudo apt upgrade
     ~~~
 
-### 1.2. Instalación de librerías de sistema operativo
+### <span style="color:darkorange">1.2. Instalación de librerías de sistema operativo</span>
 - Cmake para el uso de librerías de inteligencia artificial
     ~~~
     sudo apt install cmake
@@ -25,7 +25,7 @@ Se debe tener en consideración la versión del software a utilizar, en este cas
     sudo apt-get install python3-opencv
     ~~~
 
-### 1.3. Instalación de Anaconda
+### <span style="color:darkorange">1.3. Instalación de Anaconda</span>
 Se aconseja utilizar Anaconda para poder evitar errores de dependencias.
 - Descarga de anaconda (modificar la versión si es necesario).
     ~~~
@@ -36,9 +36,9 @@ Se aconseja utilizar Anaconda para poder evitar errores de dependencias.
     ~~~
     bash ~/Anaconda3-2024.06-1-Linux-x86_64.sh
     ~~~
-## 2. Archivos de aplicación
-### 2.1. Clonación del repositorio
-#### 2.1.1. Creación de clave ssh publica para clonación del repositorio
+## <span style="color:purple">2. Obtener archivos de aplicación</span>
+### <span style="color:purple">2.1. Clonación del repositorio</span>
+#### <span style="color:purple">2.1.1. Creación de clave ssh publica para clonación del repositorio</span>
 - Moverse a la carpeta de claves ssh
     ~~~
     cd ~/.ssh
@@ -61,13 +61,13 @@ Se aconseja utilizar Anaconda para poder evitar errores de dependencias.
     Cambiar el nombre del archivo si al momento de crear la clave se uso un nombre personalizado.
 -Pedir al administrador del repositorio agregarlo a los colaboradores del proyecto y 
 
-#### 2.1.2. clonar el repositorio en el sistema.
+#### <span style="color:purple">2.1.2. clonar el repositorio en el sistema.</span>
 ~~~
 git clone git@github.com:Gortuz/validador-fotos-api.git
 ~~~
     
-## 3. Instalación de librerías y Python
-### 3.1. Comandos de anaconda 
+## <span style="color:blue">3. Instalación de librerías y Python</span>
+### <span style="color:green">3.1. Comandos de anaconda</span>
 
 1. Crear un entorno virtual con Python 3.10 con Anaconda
     ~~~
@@ -79,7 +79,7 @@ git clone git@github.com:Gortuz/validador-fotos-api.git
     conda activate <nombre_del_entorno>
     ```
 
-### 3.2. Instalación de dependencias con pip
+### <span style="color:blue">3.2. Instalación de dependencias con pip</span>
 
 1. Dirigirnos a carpeta donde se clonó el proyecto
     ~~~
@@ -101,7 +101,7 @@ git clone git@github.com:Gortuz/validador-fotos-api.git
     pip install -r ./requirements.txt
     ~~~
 
-## Verificación de funcionamiento
+## <span style="color:blue">Verificación de funcionamiento</span>
 En caso de que la instalación de los paquetes haya concluído con éxito, ejecutar la aplicación para verificar su funcionamiento.
 ~~~
 python ./app.py
@@ -122,7 +122,5 @@ En caso de existir algún error de ejecución, realizar los siguientes pasos
 
 3. Ejecutar la aplicación nuevamente
 
-## Consejos
+## <span style="color:red">Consejos</span>
 1. Tener en cuenta que para la correcta ejecución de la aplicación, es necesario tener los **certificados de seguridad** creados y nombrados como se los esta usando en el script "app.py".
-
-
