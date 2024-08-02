@@ -35,6 +35,12 @@ Se aconseja utilizar Anaconda para poder evitar errores de dependencias.
     ~~~
     bash ~/Anaconda3-2024.06-1-Linux-x86_64.sh
     ~~~
+
+- Recargar terminal.
+    ~~~
+    source ~/.bashrc
+    ~~~
+
 ## <span style="color:purple">2. Obtener archivos de aplicación</span>
 ### <span style="color:purple">2.1. Clonación del repositorio</span>
 #### <span style="color:purple">2.1.1. Creación de clave ssh pública para clonación del repositorio</span>
