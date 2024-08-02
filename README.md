@@ -6,17 +6,17 @@ Se debe tener en consideración la versión del software a utilizar, en este cas
 - Ubuntu **22.04**
 - Python **3.10.12** o **3.10.14**
 
-## **Guía de instalación**
-### 1. Paquetes de sistema operativo
-- - - 
-#### 1.1. Actualización de sistema
+
+# **Guía de instalación**
+## 1. Paquetes de sistema operativo 
+### 1.1. Actualización de sistema
 - Comando para actualización del sistema operativo
 
     ~~~
     sudo apt update && sudo apt upgrade
     ~~~
 
-#### 1.2. Instalación de librerías de sistema operativo
+### 1.2. Instalación de librerías de sistema operativo
 - Cmake para el uso de librerías de inteligencia artificial
     ~~~
     sudo apt install cmake
@@ -25,7 +25,7 @@ Se debe tener en consideración la versión del software a utilizar, en este cas
     sudo apt-get install python3-opencv
     ~~~
 
-#### 1.3. Instalación de Anaconda
+### 1.3. Instalación de Anaconda
 Se aconseja utilizar Anaconda para poder evitar errores de dependencias.
 - Descarga de anaconda (modificar la versión si es necesario).
     ~~~
@@ -36,10 +36,9 @@ Se aconseja utilizar Anaconda para poder evitar errores de dependencias.
     ~~~
     bash ~/Anaconda3-2024.06-1-Linux-x86_64.sh
     ~~~
-### 2. Archivos de aplicación
-- - -
-#### 2.1. Clonación del repositorio
-Creación de clave ssh publica para clonación del repositorio
+## 2. Archivos de aplicación
+### 2.1. Clonación del repositorio
+#### 2.1.1. Creación de clave ssh publica para clonación del repositorio
 - Moverse a la carpeta de claves ssh
     ~~~
     cd ~/.ssh
@@ -60,26 +59,70 @@ Creación de clave ssh publica para clonación del repositorio
     ssh-add ~/.ssh/id_ed25519
     ~~~
     Cambiar el nombre del archivo si al momento de crear la clave se uso un nombre personalizado.
+-Pedir al administrador del repositorio agregarlo a los colaboradores del proyecto y 
 
-- Pedir al administrador del repositorio agregarlo a los colaboradores del proyecto y clonar el repositorio en el sistema
+#### 2.1.2. clonar el repositorio en el sistema.
+~~~
+git clone git@github.com:Gortuz/validador-fotos-api.git
+~~~
+    
+## 3. Instalación de librerías y Python
+### 3.1. Comandos de anaconda 
+
+1. Crear un entorno virtual con Python 3.10 con Anaconda
+    ~~~
+    conda create -n <nombre_del_entorno> python=3.10
+    ~~~
+
+2. Activar el entorno virtual para la instalación correcta de dependencias
     ```
-    git clone git@github.com:Gortuz/validador-fotos-api.git
+    conda activate <nombre_del_entorno>
     ```
 
-## Comandos de anaconda 
+### 3.2. Instalación de dependencias con pip
 
-### Creación de entorno virtual
-Para el correcto funcionamiento de la aplicación se debe utilizar python 3.10
-```
-conda create -n <nombre del entorno> python=3.10
-```
-```
-conda activate <nombre del entorno>
-```
-```
-conda install -c conda-forge gcc
-```
-```
-conda install dlib face_recognition
-```
+1. Dirigirnos a carpeta donde se clonó el proyecto
+    ~~~
+    cd <ruta al proyecto>
+    ~~~
+
+2. Activar entorno virtual de Anaconda
+    ~~~
+    conda activate <nombre_del_entorno>
+    ~~~
+
+3. Verificar los paquetes instalados en el entorno virtual
+    ~~~
+    pip freeze
+    ~~~
+
+4. Instalar los paquetes del archivo requirements.txt
+    ~~~
+    pip install -r ./requirements.txt
+    ~~~
+
+## Verificación de funcionamiento
+En caso de que la instalación de los paquetes haya concluído con éxito, ejecutar la aplicación para verificar su funcionamiento.
+~~~
+python ./app.py
+~~~
+
+En caso de existir algún error de ejecución, realizar los siguientes pasos
+1. Desactivar y activar el entorno virtual de anaconda
+    ~~~
+    conda deactivate
+    conda activate <nombre_del_entorno>
+    ~~~
+
+2. Reinstalar las siguientes dependencias
+    ~~~
+    conda install -c conda-forge gcc
+    conda install dlib face_recognition
+    ~~~
+
+3. Ejecutar la aplicación nuevamente
+
+## Consejos
+1. Tener en cuenta que para la correcta ejecución de la aplicación, es necesario tener los **certificados de seguridad** creados y nombrados como se los esta usando en el script "app.py".
+
 
