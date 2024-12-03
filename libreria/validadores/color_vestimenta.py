@@ -6,6 +6,12 @@ import mediapipe as mp
 
 import traceback
 
+import os
+import pandas as pd
+import warnings
+import time
+warnings.filterwarnings("ignore")
+
 def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
     """
     Valida si la vestimenta de una persona en una imagen es de color oscuro y cubre los hombros.
@@ -24,19 +30,26 @@ def FUN_VALIDAR_COLOR_VESTIMENTA(pImagen: numpy.ndarray) -> bool:
 
         lndaImagenAreaHombroDerecho = FUN_PROCESAR_COLORES_HOMBRO(pImagen, ltupPosicionHombroDerecho, False, lintColumnasAreaHombros, lintAltoImagen, lintPosicionFilaTope)
         lndaImagenAreaHombroIzquierdo = FUN_PROCESAR_COLORES_HOMBRO(pImagen, ltupPosicionHombroIzquierdo, True, lintColumnasAreaHombros, lintAltoImagen, lintPosicionFilaTope)
+        try:
+            homogeneidad_hombro_derecho = calcular_homogeneidad_color(lndaImagenAreaHombroDerecho)
+            homogeneidad_hombro_izquierdo = calcular_homogeneidad_color(lndaImagenAreaHombroIzquierdo)
+        except Exception as e:
+            homogeneidad_hombro_derecho=e
+            homogeneidad_hombro_izquierdo=e
+        lObservaciones = homogeneidad_hombro_derecho, homogeneidad_hombro_izquierdo
 
-        lndaColoresDominantesHombroDerecho = FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroDerecho)
-        lndaColoresDominantesHombroIzquierdo = FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroIzquierdo)
+        # lndaColoresDominantesHombroDerecho = FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroDerecho)
+        # lndaColoresDominantesHombroIzquierdo = FUN_OBTENER_COLORES_DOMINANTES(lndaImagenAreaHombroIzquierdo)
 
-        lbooColorValidoHombroDerecho = FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroDerecho) >= 4
-        lbooColorValidoHombroIzquierdo = FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroIzquierdo) >= 4
+        # lbooColorValidoHombroDerecho = FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroDerecho) >= 4
+        # lbooColorValidoHombroIzquierdo = FUN_OBTENER_NUMERO_COLORES_OSCUROS(lndaColoresDominantesHombroIzquierdo) >= 4
 
-        lObservaciones = ""
+        # # lObservaciones = ""
         lbooColorVestimentaBalido = True 
 
-        if not lbooColorValidoHombroIzquierdo or not lbooColorValidoHombroDerecho:
-            lbooColorVestimentaBalido = False 
-            lObservaciones = "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros.\n"
+        # if not lbooColorValidoHombroIzquierdo or not lbooColorValidoHombroDerecho:
+        #     lbooColorVestimentaBalido = False 
+        #     # lObservaciones = "Asegúrese de que toda su vestimenta sea oscura y cubra sus hombros.\n"
         
         return {'valido': str(lbooColorVestimentaBalido)}, lObservaciones
 
@@ -195,6 +208,19 @@ def FUN_OBTENER_POSICIONES_HOMBROS(pImagen: numpy.ndarray) -> list:
         llisPosiciones.append((int(lnolHombroDerecho.x * lintAncho), int(lnolHombroDerecho.y * lintAlto)))
     return llisPosiciones
 
+def calcular_homogeneidad_color(lndaImagenAreaHombroDerecho: numpy.ndarray) -> bool:
+    """
+    Verifica si todos los colores en una subimagen son iguales.
+    
+    :param lndaImagenAreaHombroDerecho: Subimagen del área del hombro derecho en formato numpy.ndarray (BGR).
+    :return: True si todos los colores son iguales, False si hay algún color diferente.
+    """
+    # Convertimos la subimagen a un array de colores únicos
+    colores_unicos = numpy.unique(lndaImagenAreaHombroDerecho.reshape(-1, lndaImagenAreaHombroDerecho.shape[2]), axis=0)
+    
+    # Si hay más de un color único, los colores no son homogéneos
+    return len(colores_unicos) == 1
+
 def FUN_OBTENER_NUMERO_COLORES_OSCUROS(pColores: numpy.ndarray) -> int:
     """
     Obtiene el número de colores oscuros en un array de colores.
@@ -208,3 +234,73 @@ def FUN_OBTENER_NUMERO_COLORES_OSCUROS(pColores: numpy.ndarray) -> int:
         if FUN_COMPARAR_COLOR(pColores[i].tolist(), -1, 110, False):
             lintNumColoresOscuros += 1
     return lintNumColoresOscuros
+
+def FUN_VALIDAR_INTEGRIDAD(pImagen: cv2) -> bool:
+    """
+    Valida la integridad de una imagen intentando redimensionarla
+
+    :param pImagen: objeto de imagen OpenCV que se va a validar
+    :return: True si la imagen se redimensiona correctamente, False si ocurre una excepción
+    """
+    try:
+        cv2.resize(pImagen, (150, 150))
+        return True
+    except:
+        return False
+
+def exportar_a_excel(datos,directory):
+    xlsx_files = [f for f in os.listdir(directory) if os.path.isfile(os.path.join(directory, f)) and f.endswith('.xlsx')]
+    id = len(xlsx_files)+1
+    df = pd.DataFrame(datos)
+    df.to_excel(directory+f'/validacion{id}.xlsx', index=False)
+
+ruta_carpeta_imagenes="/home/antho/Descargas/validated_color"
+ruta_carpeta_excel="/home/antho/Descargas/excel_validated_color"
+image_files = os.listdir(ruta_carpeta_imagenes)
+
+rutas_img = []
+hombro_derecho=[]
+hombro_izquierdo=[]
+contador = 0  # Contador para las imágenes procesadas
+
+for image_file in image_files:
+    ruta_imagen = os.path.join('../validated_color/', image_file)
+    hyperlink = f'=HYPERLINK("{ruta_imagen}", "{image_file}")'
+    ruta_imagen = os.path.join(ruta_carpeta_imagenes, image_file)
+    imagen = cv2.imread(ruta_imagen)
+    if FUN_VALIDAR_INTEGRIDAD(imagen):
+        rutas_img.append(hyperlink)
+        _, observaciones = FUN_VALIDAR_COLOR_VESTIMENTA(imagen)
+        hombro_derecho.append(observaciones[0])
+        hombro_izquierdo.append(observaciones[1])
+
+    contador += 1  # Incrementa el contador después de procesar una imagen
+
+    if contador % 3 == 0:
+        segundos = 120
+        print(f"Esperando {segundos} segundos después de procesar {contador} imágenes...")
+        time.sleep(segundos)
+
+# PARA LAS IMAGENES VALIDAS:
+        
+arreglo = [
+    ['Ruta', rutas_img],
+    ['Homogeneidad_hombro_derecho', hombro_derecho],
+    ['Homogeneidad_hombro_izquierdo', hombro_izquierdo]
+]
+
+datos = {item[0]: item[1] for item in arreglo}
+
+exportar_a_excel(datos,ruta_carpeta_excel)
+
+# # Cargar la imagen de prueba
+# ruta_imagen = '/home/antho/Descargas/validated_color/1050437043.jpg'
+# imagen = cv2.imread(ruta_imagen)
+
+# # Asegurarse de que la imagen fue cargada correctamente
+# if imagen is None:
+#     print("Error: No se pudo cargar la imagen.")
+# else:
+#     # Validar la vestimenta
+#     _, observaciones = FUN_VALIDAR_COLOR_VESTIMENTA(imagen)
+#     print("Observaciones:", observaciones)
