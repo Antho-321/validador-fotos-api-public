@@ -1,6 +1,6 @@
 env
-libreria/__pycache__
-libreria/validadores/__pycache__
+__pycache__
+.env
 clave.key
-utn_edu_ec.crt
 utn_edu_ec.csr
+utn_edu_ec.crt
