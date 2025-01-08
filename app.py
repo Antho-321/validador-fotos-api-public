@@ -40,14 +40,14 @@ def validarImagenJson():
     nacionalidad = request.form['nacionalidad']
     
     # Imprimir los datos obtenidos
-    print('archivo: ',archivo)
-    print('cedula: ',cedula)
-    print('etnia: ',etnia)
-    print('nacionalidad: ',nacionalidad)    
+    #print('archivo: ',archivo)
+    #print('cedula: ',cedula)
+    #print('etnia: ',etnia)
+    #print('nacionalidad: ',nacionalidad)    
     
     res = FUN_VALIDAR_IMAGEN(archivo,pCedula=cedula,pNacionalidad=nacionalidad,pEtnia=etnia)
 
-    print('respuesta: ',res)
+    #print('respuesta: ',res)
     return jsonify(res)
     
 @app.route('/validar-imagen-xml', methods=['POST'])
