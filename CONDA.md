@@ -17,7 +17,7 @@ bash Anaconda3-2024.06-1-Linux-x86_64.sh
 sudo apt update
 ```
 ```
-sudo apt install build-essential
+sudo apt install build-essential cmake g++ python3-dev
 ```
 ```
 sudo apt install gcc-10 g++-10
