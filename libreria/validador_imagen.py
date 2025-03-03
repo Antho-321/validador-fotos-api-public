@@ -3,12 +3,14 @@ import cv2
 import numpy as np
 import io
 from PIL import Image
+import traceback
 
 from libreria.validadores.metadatos import FUN_VALIDAR_METADATOS
 from libreria.validadores.fondo import FUN_VALIDAR_FONDO
-from libreria.validadores.postura import FUN_VALIDAR_POSTURA_CUERPO
+from libreria.validadores.postura_cuerpo import FUN_VALIDAR_POSTURA_CUERPO
 from libreria.validadores.postura_microsoft import FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT
 from libreria.validadores.color_vestimenta import FUN_VALIDAR_COLOR_VESTIMENTA
+from libreria.validadores.postura_rostro import FUN_VALIDAR_POSTURA_ROSTRO
 
 from libreria.autenticadores.rostro import FUN_AUTENTICAR_ROSTRO, FUN_VALIDAR_ROSTRO
 
@@ -72,16 +74,18 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         lValidacionColorVestimenta= {"valido": str(True),}
 
         if pEtnia.lower() == "mestiza" or pEtnia.lower() == "blanca":
-            lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
+            lValidacionPosturaCuerpo, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO(lImagenCV)
             lValidacionColorVestimenta, aux = FUN_VALIDAR_COLOR_VESTIMENTA(lImagenNPArray)
-            lObservaciones = lObservaciones+aux
+            lValidacionPosturaRostro, aux2 = FUN_VALIDAR_POSTURA_ROSTRO(lImagenNPArray)
+            lObservaciones = lObservaciones+ str(aux) + str(aux2)
         else:
-            lValidacionPostura, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
+            lValidacionPosturaCuerpo, lObservaciones = FUN_VALIDAR_POSTURA_CUERPO_MICROSOFT(lImagenNPArray)
 
         lResultadoValidaciones['color_vestimenta'] = lValidacionColorVestimenta
-        lResultadoValidaciones['postura'] = lValidacionPostura
+        lResultadoValidaciones['postura_cuerpo'] = lValidacionPosturaCuerpo
+        lResultadoValidaciones['postura_rostro'] = lValidacionPosturaRostro
         
-        if lValidacionPostura['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
+        if lValidacionPosturaCuerpo['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
             lstrValidaciones += lObservaciones
 
         if len(lstrValidaciones) > 5: #Validamos si la imagen tiene errores u observaciones
@@ -94,6 +98,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         return lResultadoValidaciones
 
     except Exception as e:
+        error_details = traceback.format_exc()
         return {
-            "error": "Error al procesar la imagen: "+str(e)+"\n"
-    } 
+            "error": f"Error al procesar la imagen: {str(e)} detalle: {error_details}"
+        }

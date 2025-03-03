@@ -4,7 +4,7 @@ from PIL import Image
 import numpy as np
 import base64
 import io
-from .consultor import datos_cedula
+from consultor import datos_cedula
 
 #Area de una fotografía válida
 C_intAreaFoto = 375*425
@@ -27,8 +27,7 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
         
         lFotoCedulaArray = FUN_ABRIR_FOTOGRAFIA_CEDULA(pCedula)
         if len(lFotoCedulaArray) == 0:
-            return {"error": "Error al CARGAR la fotogrfia de la cedula", "valido": str(False)}
-
+            return {"error": "Error al CARGAR la fotografia de la cedula", "valido": str(False)}
 
         lFotoCedulaCodificada = face_recognition.face_encodings(lFotoCedulaArray)[0]
         lAutenticacion = FUN_COMPARAR_ROSTROS(lRostroCodificado, lFotoCedulaCodificada)
@@ -146,8 +145,9 @@ def FUN_ABRIR_FOTOGRAFIA_CEDULA(pCedula:str):
         lImagenPIL = Image.open(lImagenEnMemoria)
 
         return np.array(lImagenPIL) #lFotoGrayscale
-    except:
+    except Exception as e:
         return []
+        # return e
     
 def FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen:np.ndarray):
     """
@@ -184,5 +184,5 @@ def FUN_VALIDAR_PORCENTAJE_ROSTRO(pPorcentaje:int):
 #     pPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
 #     return pPorcentaje > 50
 
-# ruta_imagen='validated_color/0106174238.jpg'
-# print(FUN_AUTENTICAR_ROSTRO(cv2.imread(ruta_imagen),'0106174238'))
+ruta_imagen='validated_color/0106174238.jpg'
+print(FUN_ABRIR_FOTOGRAFIA_CEDULA("1050298650"))
