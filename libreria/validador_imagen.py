@@ -85,7 +85,7 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         lResultadoValidaciones['postura_cuerpo'] = lValidacionPosturaCuerpo
         lResultadoValidaciones['postura_rostro'] = lValidacionPosturaRostro
         
-        if lValidacionPosturaCuerpo['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
+        if lValidacionPosturaCuerpo['valido'] == str(False) or lValidacionPosturaRostro['valido'] == str(False) or lValidacionColorVestimenta['valido'] == str(False):
             lstrValidaciones += lObservaciones
 
         if len(lstrValidaciones) > 5: #Validamos si la imagen tiene errores u observaciones

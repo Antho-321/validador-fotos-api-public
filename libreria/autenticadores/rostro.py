@@ -4,7 +4,7 @@ from PIL import Image
 import numpy as np
 import base64
 import io
-from consultor import datos_cedula
+from .consultor import datos_cedula
 
 #Area de una fotografía válida
 C_intAreaFoto = 375*425
@@ -184,5 +184,5 @@ def FUN_VALIDAR_PORCENTAJE_ROSTRO(pPorcentaje:int):
 #     pPorcentaje = FUN_CALCULAR_PORCENTAJE_ROSTRO(pImagen)
 #     return pPorcentaje > 50
 
-ruta_imagen='validated_color/0106174238.jpg'
-print(FUN_ABRIR_FOTOGRAFIA_CEDULA("1050298650"))
+# ruta_imagen='validated_color/0106174238.jpg'
+# print(FUN_ABRIR_FOTOGRAFIA_CEDULA("1050298650"))
