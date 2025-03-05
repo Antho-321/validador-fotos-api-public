@@ -23,8 +23,8 @@ def FUN_VALIDAR_POSTURA_ROSTRO(pImagen):
     lfloAnguloHombroIzquierdoMenton, lfloAnguloHombroDerechoMenton = FUN_CALCULAR_ANGULOS(ltupPosicionHombroIzquierdo, ltupPosicionMenton, ltupPosicionHombroDerecho)
     lfloVariacionAnguloHombrosMenton = lfloAnguloHombroIzquierdoMenton - lfloAnguloHombroDerechoMenton
 
-    lbooPosicionOjosValida = abs(lfloInclinacionOjos) <= 0.0645
-    lbooPosicionMentonValida = abs(lfloVariacionAnguloHombrosMenton) <= 10
+    lbooPosicionOjosValida = abs(lfloInclinacionOjos) <= 0.20
+    lbooPosicionMentonValida = abs(lfloVariacionAnguloHombrosMenton) <= 15
 
     if not lbooPosicionOjosValida or not lbooPosicionMentonValida:
         lstrObservaciones += "Verifique que su rostro esté recto\n"
