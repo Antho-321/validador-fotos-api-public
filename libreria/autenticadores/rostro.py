@@ -38,11 +38,11 @@ def FUN_AUTENTICAR_ROSTRO(pImagen:cv2, pCedula:str):
         lObservaciones = ""
 
         if not lAutenticacion[0]:
-            lObservaciones += "La imagen seleccionada no coincide con la foto de la cedula, conincidencia del: " + str(lPrecision) + "\n"
+            lObservaciones += "La imagen seleccionada no coincide con la foto de la cedula, conincidencia del: " + str(lPrecision) + "% \n"
             # return {"error": "La imagen seleccionada no coincide con la foto de la cedula", "valido": str(False)}
         
         if not lPorcentajeValido:
-            lObservaciones += "El rostro esta muy cerca o muy lejano en la fotografia\n"
+            lObservaciones += "El rostro esta muy cerca o muy lejano en la fotografía\n"
             # return {"error": "El rostro esta muy cerca o muy lejano en la fotografia", "porcentaje de rostro": str(lPorcentaje),"valido": str(False)}
 
         lValidacionFinal = lAutenticacion[0] and lPorcentajeValido

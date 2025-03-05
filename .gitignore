@@ -4,3 +4,5 @@ __pycache__
 clave.key
 utn_edu_ec.csr
 utn_edu_ec.crt
+cert.pem
+key.pem
