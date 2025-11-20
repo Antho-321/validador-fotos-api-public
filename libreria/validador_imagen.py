@@ -101,4 +101,4 @@ def FUN_VALIDAR_IMAGEN(pArchivo:FileStorage, pCedula:str, pNacionalidad:str, pEt
         error_details = traceback.format_exc()
         return {
             "error": f"Error al procesar la imagen: {str(e)} detalle: {error_details}"
-        }
+        } 
